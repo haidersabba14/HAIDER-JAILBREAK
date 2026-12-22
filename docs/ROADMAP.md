@@ -1,35 +1,33 @@
 # Roadmap
 
 ## Day 1 — Foundation
-- [x] Define project identity and mission.
-- [x] Define scope and safety boundaries.
-- [x] Establish initial architecture.
-- [x] Create source layout.
-- [x] Record roadmap.
+- [x] Define project identity, mission, scope, and safety boundaries.
+- [x] Establish architecture, source layout, and development rules.
 
-## Day 2 — HAIDER Core design
-- [ ] Define module interfaces and data contracts.
-- [ ] Choose implementation languages per component.
-- [ ] Add a minimal build/test workflow.
-- [ ] Create the first non-invasive core library.
+## Day 2 — HAIDER Core
+- [x] Define module interfaces and data contracts.
+- [x] Select C++17 for portable core validation; HTML/CSS for the browser dashboard.
+- [x] Add CMake build and GitHub Actions CI.
+- [x] Create the first non-invasive core library and unit tests.
 
 ## Day 3 — Firmware catalogue
-- [ ] Define a schema and validation rules.
-- [ ] Add only sourced, attributed records.
-- [ ] Add tests for malformed and unknown records.
+- [x] Define JSON Schema and validation contract.
+- [x] Add an intentionally empty catalogue; no unsupported compatibility claims.
+- [ ] Add sourced records only after evidence review and independent verification.
 
 ## Day 4 — Read-only device information
-- [ ] Define supported data sources and limitations.
-- [ ] Implement safe parsing and reporting.
-- [ ] Test with fixtures before real hardware.
+- [x] Define passive DeviceInfo data contract and unknown-state behavior.
+- [x] Prohibit automatic probing in the initial release.
+- [ ] Add parsers only for documented, user-supplied diagnostic exports and synthetic fixtures.
 
 ## Day 5 — Dashboard prototype
-- [ ] Build a static status dashboard.
-- [ ] Display unknown states honestly.
-- [ ] Test layout in desktop and PS4 browser where available.
+- [x] Build a static RTL status dashboard with conservative browser features.
+- [x] Display unknown states honestly and state that the page is not a jailbreak.
+- [ ] Verify rendering on physical PS4 browser and desktop browsers.
 
-## Later milestones
-- Research workflow and test harness.
-- Homebrew/plugin inventory.
-- Update verification and release process.
-- Additional capabilities only after technical and legal review.
+## Next milestones
+- [ ] Add schema-validation tests and catalogue linting to CI.
+- [ ] Add documented diagnostic-export parsers with fixtures.
+- [ ] Add desktop UI only after core contracts stabilize.
+- [ ] Establish release signing, checksums, and reproducible builds.
+- [ ] Consider additional security research only with reproducible evidence, authorization, and a separate technical review.
