@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://haider-jailbreak.invalid/schemas/firmware-record.schema.json",
+  "title": "HAIDER Firmware Research Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "console_models", "known_status", "evidence", "notes"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)+$",
+      "maxLength": 32
+    },
+    "console_models": {
+      "type": "array",
+      "items": {"enum": ["PS4 Fat", "PS4 Slim", "PS4 Pro", "unknown"]},
+      "uniqueItems": true
+    },
+    "published_date": {"type": ["string", "null"], "format": "date"},
+    "known_status": {"enum": ["unknown", "researched", "tested", "confirmed"]},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "url", "checked_at"],
+        "properties": {
+          "kind": {"enum": ["official", "developer", "independent_test", "other"]},
+          "url": {"type": "string", "format": "uri"},
+          "checked_at": {"type": "string", "format": "date"}
+        }
+      }
+    },
+    "last_verified": {"type": ["string", "null"], "format": "date"},
+    "notes": {"type": "string", "maxLength": 2000}
+  }
+}
