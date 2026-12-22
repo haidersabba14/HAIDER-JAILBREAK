@@ -1,0 +1,35 @@
+name: iPhone Edition Build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "apps/iphone/**"
+
+jobs:
+  build-unsigned:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: apps/iphone
+        run: xcodegen generate
+      - name: Build unsigned archive
+        working-directory: apps/iphone
+        run: |
+          xcodebuild -project HaiderJailbreak.xcodeproj -scheme HaiderJailbreak -sdk iphoneos -configuration Release -archivePath "$RUNNER_TEMP/HaiderJailbreak.xcarchive" archive CODE_SIGNING_ALLOWED=NO
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$RUNNER_TEMP/HaiderJailbreak.xcarchive/Products/Applications/HaiderJailbreak.app" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          /usr/bin/zip -qry HaiderJailbreak-unsigned.ipa Payload
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HaiderJailbreak-unsigned-IPA
+          path: "${{ runner.temp }}/HaiderJailbreak-unsigned.ipa"
+          if-no-files-found: error
