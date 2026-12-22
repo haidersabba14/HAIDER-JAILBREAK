@@ -18,7 +18,7 @@
 ## Day 4 — Read-only device information
 - [x] Define passive DeviceInfo data contract and unknown-state behavior.
 - [x] Prohibit automatic probing in the initial release.
-- [ ] Add parsers only for documented, user-supplied diagnostic exports and synthetic fixtures.
+- [x] Add a strict parser for the documented, user-supplied diagnostic text format and synthetic fixtures.
 
 ## Day 5 — Dashboard prototype
 - [x] Build a static RTL status dashboard with conservative browser features.
@@ -27,7 +27,7 @@
 
 ## Next milestones
 - [ ] Add schema-validation tests and catalogue linting to CI.
-- [ ] Add documented diagnostic-export parsers with fixtures.
+- [x] Add documented diagnostic-export parser with positive and negative fixtures.
 - [ ] Add desktop UI only after core contracts stabilize.
 - [ ] Establish release signing, checksums, and reproducible builds.
 - [ ] Consider additional security research only with reproducible evidence, authorization, and a separate technical review.
