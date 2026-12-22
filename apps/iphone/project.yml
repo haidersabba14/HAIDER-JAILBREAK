@@ -1,0 +1,25 @@
+name: HaiderJailbreak
+options:
+  bundleIdPrefix: com.haider
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  HaiderJailbreak:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: HAIDER JAILBREAK
+        NSLocalNetworkUsageDescription: Connect to your PS4 on your local Wi-Fi network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.haider.jailbreak
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
