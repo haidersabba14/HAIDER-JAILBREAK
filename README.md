@@ -31,6 +31,6 @@ ctest --test-dir build --output-on-failure
 ## Project surfaces
 1. **PS4 browser dashboard:** status and documentation only.
 2. **Desktop tooling:** planned, not implemented.
-3. **Shared core and research data:** initial implementation is in place.
+3. **iPhone Edition:** SwiftUI dashboard prototype and unsigned IPA build workflow; console Bridge is not implemented. See [iPhone Edition](apps/iphone/README.md) and [Bridge API Contract](docs/PS4_BRIDGE_API.md).\n4. **Shared core and research data:** initial implementation is in place.
 
 The dashboard is not a jailbreak launcher. This repository currently has no exploit implementation. See [Diagnostic Export Format](docs/DIAGNOSTIC_EXPORT_FORMAT.md), [Architecture](docs/ARCHITECTURE.md), [Core Contracts](docs/CORE_CONTRACTS.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
