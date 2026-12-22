@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "apps/iphone/**"
+      - ".github/workflows/iphone.yml"
 
 jobs:
   build-unsigned:
