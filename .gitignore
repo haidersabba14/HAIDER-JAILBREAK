@@ -1,0 +1,16 @@
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Build outputs
+dist/
+build/
+out/
+*.log
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+secrets/
