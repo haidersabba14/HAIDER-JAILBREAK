@@ -12,8 +12,10 @@ REGISTER = ROOT / "research/evidence.json"
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 STATUSES = {"community-documented", "community-reported", "independently-verified", "rejected"}
 SOURCE_TYPES = {"third-party-project", "secondary-report", "community-reference", "official-upstream"}
+CONFIDENCE_LEVELS = {"low", "moderate", "high"}
+LINEAGE_STATUSES = {"not-established", "same-source-reference", "shared-upstream-confirmed", "independent-source-confirmed"}
 ROOT_FIELDS = {"schema_version", "reviewed_on", "scope", "claims", "haider_validation"}
-CLAIM_FIELDS = {"id", "claim", "status", "source_url", "source_type", "review_note"}
+CLAIM_FIELDS = {"id", "claim", "status", "source_url", "source_type", "review_note", "confidence", "lineage_status"}
 VALIDATION_FLAGS = {
     "original_exploit_implemented", "payload_implemented",
     "activation_chain_implemented", "physical_console_tested",
@@ -71,6 +73,10 @@ def main():
             return fail(f"claims[{index}] has unsupported status")
         if not isinstance(item["source_type"], str) or item["source_type"] not in SOURCE_TYPES:
             return fail(f"claims[{index}] has unsupported source_type")
+        if not isinstance(item["confidence"], str) or item["confidence"] not in CONFIDENCE_LEVELS:
+            return fail(f"claims[{index}] has unsupported confidence")
+        if not isinstance(item["lineage_status"], str) or item["lineage_status"] not in LINEAGE_STATUSES:
+            return fail(f"claims[{index}] has unsupported lineage_status")
         if not valid_https_url(item["source_url"]):
             return fail(f"claims[{index}] requires an absolute HTTPS source_url")
         for field in ("claim", "review_note"):
