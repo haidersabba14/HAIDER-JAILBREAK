@@ -9,8 +9,8 @@ HAIDER JAILBREAK is an independent project. It is not a GoldHEN fork, derivative
 
 ## Implemented foundations
 - Portable C++17 core, CMake build, and unit tests.
-- Firmware catalogue schema, policy validator, and exact model/firmware lookup.
-- Evidence-aware compatibility resolver. Community claims are never treated as confirmed compatibility.
+- Firmware catalogue with strict evidence levels, exact model/firmware lookup, and required provenance for independent test records.
+- Evidence-aware compatibility resolver. Community claims are never treated as device tests; the catalogue intentionally has no generic confirmed state.
 - Research evidence register and public PS4 13.52 source review.
 - Third-party provenance and license audit. No third-party exploit binaries are imported or executed.
 - Desktop diagnostic viewer with strict local report parsing and compatibility assessment.
