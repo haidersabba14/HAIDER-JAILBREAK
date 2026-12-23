@@ -15,6 +15,7 @@ Independent PS4 security-research and homebrew tooling project, built from zero.
 - Read-only Firmware Engine for exact model/firmware catalogue lookups, with explicit unverified/not-listed states and unit tests.
 - Firmware catalogue JSON structure/policy validator and automated CI tests.
 - Research evidence register in `research/evidence.json`, with a validator and automated tests to keep community claims separate from HAIDER-confirmed results.
+- Third-party provenance/license audit and Git object pins for the public PS4 AIO host and GoldHEN repositories in `research/THIRD_PARTY_AUDIT_2026-12-23.md` and `research/artifact-pins.json`. No third-party binaries are imported or executed.
 - Initial cross-platform Desktop Edition prototype in `apps/desktop/`, with local diagnostic-file loading and parser tests.
 - Local read-only PS4 Bridge API scaffold in `bridge/`, with health/status endpoints and automated HTTP tests; it does not connect to a real console yet.
 - Public PS4 13.52 exploit-scene research notes in `research/EXPLOIT_RESEARCH_13_52.md`. These notes document third-party claims and do not represent a HAIDER exploit implementation or hardware test.
@@ -57,4 +58,4 @@ python apps/desktop/haider_desktop.py
 3. **iPhone Edition:** SwiftUI dashboard prototype and unsigned IPA build workflow; console Bridge is not implemented. See [iPhone Edition](apps/iphone/README.md) and [Bridge API Contract](docs/PS4_BRIDGE_API.md).
 4. **Shared core and research data:** initial implementation is in place.
 
-The dashboard is not a jailbreak launcher. This repository currently has no exploit implementation. See [13.52 Exploit Research](research/EXPLOIT_RESEARCH_13_52.md), [Evidence Register](research/evidence.json), [Firmware Engine](docs/FIRMWARE_ENGINE.md), [Diagnostic Export Format](docs/DIAGNOSTIC_EXPORT_FORMAT.md), [Architecture](docs/ARCHITECTURE.md), [Core Contracts](docs/CORE_CONTRACTS.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
+The dashboard is not a jailbreak launcher. This repository currently has no exploit implementation. See [13.52 Exploit Research](research/EXPLOIT_RESEARCH_13_52.md), [Third-Party Audit](research/THIRD_PARTY_AUDIT_2026-12-23.md), [Artifact Pins](research/artifact-pins.json), [Evidence Register](research/evidence.json), [Firmware Engine](docs/FIRMWARE_ENGINE.md), [Diagnostic Export Format](docs/DIAGNOSTIC_EXPORT_FORMAT.md), [Architecture](docs/ARCHITECTURE.md), [Core Contracts](docs/CORE_CONTRACTS.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
