@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://haider-jailbreak.local/schemas/firmware-catalogue.schema.json",
+  "title": "HAIDER JAILBREAK Firmware Catalogue",
+  "description": "Evidence-tracked PS4 model and firmware records. Records are not proof that an exploit exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "records"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model", "firmware", "evidence", "source_url", "verified_on"],
+        "properties": {
+          "model": { "enum": ["PS4 Fat", "PS4 Slim", "PS4 Pro"] },
+          "firmware": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*$", "maxLength": 32 },
+          "evidence": { "enum": ["unknown", "researching", "tested", "confirmed"] },
+          "source_url": { "type": "string" },
+          "verified_on": { "type": "string", "format": "date" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "evidence": { "const": "confirmed" } } },
+            "then": {
+              "properties": {
+                "source_url": { "type": "string", "pattern": "^https://.+" },
+                "verified_on": { "type": "string", "format": "date" }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
