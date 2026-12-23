@@ -19,7 +19,19 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
         source=matches[0].get("source_url","")
         return {"model":model,"firmware":firmware,"status":result,"message":message,
                 "sources":[source] if source else [],"next_step":"review-evidence"}
-    community=[c for c in evidence.get("claims",[]) if firmware in c.get("claim","")]
+    def version_tuple(value):
+        return tuple(int(part) for part in value.split("."))
+    def claim_covers(claim, requested):
+        # Match an explicitly documented dotted-version range.
+        ranges = re.findall(r"([0-9]+(?:\\.[0-9]+)*)\\s+(?:through|to|-)\\s+([0-9]+(?:\\.[0-9]+)*)", claim, flags=re.IGNORECASE)
+        if requested in claim:
+            return True
+        try:
+            target = version_tuple(requested)
+            return any(version_tuple(low) <= target <= version_tuple(high) for low, high in ranges)
+        except ValueError:
+            return False
+    community=[c for c in evidence.get("claims",[]) if claim_covers(c.get("claim",""), firmware)]
     if community:
         return {"model":model,"firmware":firmware,"status":"community-research-only",
                 "message":"توجد إشارات مجتمعية لهذا الإصدار، لكنها لا تثبت توافق هذا الموديل ولا تمثل اختبار HAIDER.",
