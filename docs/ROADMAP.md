@@ -15,6 +15,9 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [x] Define JSON Schema and validation contract.
 - [x] Add an intentionally empty catalogue; no unsupported compatibility claims.
 - [x] Add a read-only exact model/firmware lookup engine and synthetic unit tests.
+- [x] Replace vague compatibility labels with explicit unknown, researching, community-reported, independently-tested, and reproduced evidence states.
+- [x] Require attributable test metadata before an independent test record can enter the firmware catalogue.
+- [x] Expand firmware policy tests for missing reviewers, malformed models, duplicate records, and legacy confirmation labels.
 - [x] Define passive DeviceInfo data contract and unknown-state behavior.
 - [x] Add a strict parser for documented, user-supplied diagnostic text and synthetic fixtures.
 - [x] Collect and document public community references for the reported PS4 13.02–13.52 Slopkit/Relapse research.
