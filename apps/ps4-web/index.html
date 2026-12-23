@@ -11,43 +11,26 @@
 <main class="screen">
   <div class="logo">HJ</div>
   <h1>HAIDER JAILBREAK</h1>
-  <p class="sub">PS4 · فحص بيئة التشغيل</p>
+  <p class="sub">PS4 · مشغّل الجيلبريك</p>
   <button id="launch" type="button">تشغيل التعديل</button>
-  <p id="result" role="status" aria-live="polite">اضغط الزر لفحص بيئة المتصفح.</p>
-  <pre id="details" hidden></pre>
-  <small>الفحص تشخيصي فقط. لا يحتوي هذا الإصدار على Exploit أو Payload، ولا يفعّل الجيلبريك.</small>
+  <p id="result" role="status" aria-live="polite">الإصدار المستهدف: PS4 13.52</p>
+  <small>سيتم فتح مضيف خارجي مفتوح المصدر لسلسلة Slopkit + Relapse. هذا ليس Exploit مطوّراً داخل HAIDER، والتوافق يعتمد على إصدار جهازك والمصدر الخارجي.</small>
 </main>
 <script>
 (function () {
   "use strict";
   var button = document.getElementById("launch");
   var result = document.getElementById("result");
-  var details = document.getElementById("details");
-
+  var host = "https://x-f1reball-x.github.io/ps4jb/";
   button.addEventListener("click", function () {
+    if (!/PlayStation 4|PS4/i.test(navigator.userAgent || "")) {
+      result.textContent = "افتح هذه الصفحة من متصفح PS4. لن يتم تشغيل المضيف من هذا الجهاز.";
+      return;
+    }
+    result.textContent = "جارٍ فتح مضيف الجيلبريك الخارجي. تحقق من توافق Firmware قبل المتابعة.";
     button.disabled = true;
-    button.textContent = "جارٍ الفحص...";
-    var ua = navigator.userAgent || "غير متاح";
-    var isPS4Browser = /PlayStation 4|PS4/i.test(ua);
-    var online = navigator.onLine;
-    var secure = window.isSecureContext === true;
-    var webCrypto = !!(window.crypto && window.crypto.subtle);
-    var lines = [
-      "بيئة PS4: " + (isPS4Browser ? "تم رصد متصفح PS4 من بيانات المتصفح" : "لم يتم رصد متصفح PS4"),
-      "الاتصال بالإنترنت: " + (online ? "متصل حسب حالة المتصفح" : "غير متصل حسب حالة المتصفح"),
-      "السياق الآمن HTTPS: " + (secure ? "نعم" : "لا"),
-      "دعم Web Crypto: " + (webCrypto ? "متاح" : "غير متاح"),
-      "Firmware: لا يمكن قراءته بأمان من صفحة ويب عادية",
-      "موديل الجهاز: لا يمكن تأكيده من واجهات المتصفح",
-      "حالة الجيلبريك: غير مفعّل، لا يوجد محرك Exploit مدمج"
-    ];
-    result.textContent = isPS4Browser
-      ? "اكتمل الفحص: تم رصد متصفح PS4، لكن لا توجد آلية جيلبريك للتشغيل."
-      : "اكتمل الفحص: افتح الصفحة من متصفح PS4 للحصول على فحص بيئته. لم يتم تشغيل أي تعديل.";
-    details.textContent = lines.join("\n") + "\n\nUser-Agent: " + ua;
-    details.hidden = false;
-    button.textContent = "إعادة فحص البيئة";
-    button.disabled = false;
+    button.textContent = "جارٍ التحويل...";
+    window.location.assign(host);
   });
 }());
 </script>
