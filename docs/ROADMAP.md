@@ -13,7 +13,8 @@
 ## Day 3 — Firmware catalogue
 - [x] Define JSON Schema and validation contract.
 - [x] Add an intentionally empty catalogue; no unsupported compatibility claims.
-- [x] Add a read-only exact model/firmware lookup engine and synthetic unit tests.\n- [ ] Add sourced records only after evidence review and independent verification.
+- [x] Add a read-only exact model/firmware lookup engine and synthetic unit tests.
+- [ ] Add sourced records only after evidence review and independent verification.
 
 ## Day 4 — Read-only device information
 - [x] Define passive DeviceInfo data contract and unknown-state behavior.
@@ -25,9 +26,16 @@
 - [x] Display unknown states honestly and state that the page is not a jailbreak.
 - [ ] Verify rendering on physical PS4 browser and desktop browsers.
 
+## Desktop Edition — Prototype
+- [x] Add a cross-platform Python/Tkinter desktop diagnostic viewer.
+- [x] Add strict local report parsing and negative/positive unit tests.
+- [x] Add desktop parser tests to GitHub Actions CI.
+- [ ] Package and verify native Windows, macOS, and Linux releases.
+- [ ] Add signed release artifacts and checksums.
+
 ## Next milestones
 - [x] Add schema/policy validation tests and catalogue linting to CI.
 - [x] Add documented diagnostic-export parser with positive and negative fixtures.
-- [ ] Add desktop UI only after core contracts stabilize.
+- [ ] Build and verify the PS4 Bridge separately before enabling network features in companion apps.
 - [ ] Establish release signing, checksums, and reproducible builds.
 - [ ] Consider additional security research only with reproducible evidence, authorization, and a separate technical review.
