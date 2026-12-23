@@ -30,6 +30,14 @@ The resolver routes only to documentation actions:
 
 It never selects an exploit, payload, loader, or activation sequence.
 
+The resolver fails closed:
+- only `community-documented` and `community-reported` research claims can appear as community-only evidence;
+- rejected, unknown-status, malformed, or non-HTTPS claims are ignored;
+- exact catalogue records must use a known evidence state and valid source metadata;
+- `independently-tested` and `reproduced` records are rejected unless all required test identifiers, reviewer details, model code, method, result, date, and HTTPS evidence are present.
+
+These runtime checks complement the standalone catalogue and research-register validators; they do not replace human review.
+
 ## Catalogue policy
 
 The catalogue remains empty until exact model/firmware evidence is reviewed. Community references are kept in the research ledger and are never converted into model-specific hardware results.
