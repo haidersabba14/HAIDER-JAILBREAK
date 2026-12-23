@@ -7,8 +7,11 @@
 namespace haider::core {
 
 enum class ConsoleModel { Fat, Slim, Pro };
-enum class EvidenceState { Unknown, Researching, Tested, Confirmed };
-enum class CompatibilityStatus { InvalidInput, NotListed, Unverified, Confirmed };
+enum class EvidenceState { Unknown, Researching, CommunityReported, IndependentlyTested, Reproduced };
+enum class CompatibilityStatus {
+    InvalidInput, NotListed, Unverified, CommunityResearchOnly,
+    IndependentlyTested, Reproduced
+};
 
 struct FirmwareRecord {
     ConsoleModel model;
@@ -16,6 +19,11 @@ struct FirmwareRecord {
     EvidenceState evidence{EvidenceState::Unknown};
     std::string source_url;
     std::string verified_on;
+    std::string test_id;
+    std::string console_model_code;
+    std::string test_method;
+    std::string result_summary;
+    std::string reviewer;
 };
 
 struct CompatibilityResult {
@@ -23,9 +31,8 @@ struct CompatibilityResult {
     std::string message;
 };
 
-// Pure lookup only. It never probes a console or infers compatibility from a
-// firmware number. A Confirmed record is trusted only as a maintainer assertion
-// backed by separately reviewed evidence and provenance.
+// Exact lookup only. Community claims never become confirmed support.
+// Independent states require attributable test metadata and HTTPS evidence.
 CompatibilityResult evaluate_firmware(
     ConsoleModel model,
     std::string_view firmware,
