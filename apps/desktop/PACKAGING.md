@@ -19,10 +19,10 @@ Install Python 3.10+ and PyInstaller:
 
 ```sh
 python -m pip install pyinstaller
-pyinstaller --noconfirm --clean --onefile --windowed --name HAIDER-JAILBREAK apps/desktop/haider_desktop.py
+pyinstaller --noconfirm --clean apps/desktop/HAIDER-JAILBREAK.spec
 ```
 
-The executable is written to the `dist/` directory. Build on the target operating system; PyInstaller does not cross-compile native executables.
+The executable is written to the `dist/` directory. The project spec bundles the firmware catalogue and reviewed research register so compatibility reports work after packaging. Build on the target operating system; PyInstaller does not cross-compile native executables.
 
 ## Notes
 
