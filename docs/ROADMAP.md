@@ -26,7 +26,7 @@
 - [ ] Verify rendering on physical PS4 browser and desktop browsers.
 
 ## Next milestones
-- [ ] Add schema-validation tests and catalogue linting to CI.
+- [x] Add schema/policy validation tests and catalogue linting to CI.
 - [x] Add documented diagnostic-export parser with positive and negative fixtures.
 - [ ] Add desktop UI only after core contracts stabilize.
 - [ ] Establish release signing, checksums, and reproducible builds.
