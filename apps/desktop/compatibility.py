@@ -2,7 +2,7 @@
 import json, re
 from pathlib import Path
 MODEL_SET = {"PS4 Fat", "PS4 Slim", "PS4 Pro"}
-VERSION_RE = re.compile(r"^[0-9]+(?:\\.[0-9]+)*$")
+VERSION_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)*$")
 def assess_compatibility(model, firmware, catalogue_path, evidence_path):
     if model not in MODEL_SET: raise ValueError("Unsupported PS4 model.")
     if not isinstance(firmware, str) or not VERSION_RE.fullmatch(firmware): raise ValueError("Firmware must use dotted numeric notation.")
