@@ -42,6 +42,21 @@ class BridgeApiTests(unittest.TestCase):
         self.assertFalse(data["capabilities"]["file_transfer"])
         self.assertFalse(data["capabilities"]["exploit_execution"])
 
+    def test_security_headers_are_present(self):
+        with urlopen(self.base + "/health") as response:
+            self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(response.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+
+    def test_loopback_bind_policy(self):
+        for host in ("localhost", "127.0.0.1", "127.0.0.2", "::1"):
+            with self.subTest(host=host):
+                self.assertTrue(bridge.is_loopback_host(host))
+        for host in ("0.0.0.0", "192.168.1.10", "8.8.8.8", "example.com"):
+            with self.subTest(host=host):
+                self.assertFalse(bridge.is_loopback_host(host))
+
     def test_unknown_route_is_404(self):
         with self.assertRaises(HTTPError) as caught:
             urlopen(self.base + "/unknown")
