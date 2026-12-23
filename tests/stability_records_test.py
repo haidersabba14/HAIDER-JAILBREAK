@@ -23,7 +23,8 @@ class StabilityRecordTests(unittest.TestCase):
     def record(self):
         return {
             "schema_version": 1, "test_id": "test-one", "date_utc": "2026-12-23",
-            "console_model": "PS4 Fat", "firmware": "13.52", "test_type": "passive-status",
+            "console_model": "PS4 Fat", "console_model_code": "", "firmware": "13.52",
+            "test_type": "passive-status", "test_method": "",
             "environment": {"network": "offline", "power_state": "stable", "notes": ""},
             "observations": ["Status endpoint returned not_connected."], "result": "not-run",
             "reviewer": "", "evidence_links": []
@@ -45,6 +46,44 @@ class StabilityRecordTests(unittest.TestCase):
         item = self.record()
         item["result"] = "fail"
         self.assertEqual(self.run_record(item), 1)
+
+
+    def test_executed_record_requires_exact_console_model_code(self):
+        item = self.record()
+        item["result"] = "inconclusive"
+        item["observations"] = ["Observed a status response."]
+        item["test_method"] = "Read-only status observation"
+        item["reviewer"] = "Reviewer"
+        item["evidence_links"] = ["https://example.org/test"]
+        self.assertEqual(self.run_record(item), 1)
+
+    def test_executed_record_requires_test_method(self):
+        item = self.record()
+        item["result"] = "pass"
+        item["console_model_code"] = "CUH-7216B"
+        item["observations"] = ["Status page rendered."]
+        item["reviewer"] = "Reviewer"
+        item["evidence_links"] = ["https://example.org/test"]
+        self.assertEqual(self.run_record(item), 1)
+
+    def test_executed_record_requires_observation(self):
+        item = self.record()
+        item["result"] = "pass"
+        item["console_model_code"] = "CUH-7216B"
+        item["test_method"] = "Read-only dashboard render"
+        item["reviewer"] = "Reviewer"
+        item["evidence_links"] = ["https://example.org/test"]
+        self.assertEqual(self.run_record(item), 1)
+
+    def test_complete_passive_record_is_valid(self):
+        item = self.record()
+        item["result"] = "pass"
+        item["console_model_code"] = "CUH-7216B"
+        item["test_method"] = "Read-only dashboard render"
+        item["observations"] = ["Dashboard rendered without device connection."]
+        item["reviewer"] = "Reviewer"
+        item["evidence_links"] = ["https://example.org/test"]
+        self.assertEqual(self.run_record(item), 0)
 
     def test_invalid_firmware_rejected(self):
         item = self.record()
