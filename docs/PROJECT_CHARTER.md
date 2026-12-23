@@ -3,21 +3,22 @@
 ## Identity
 - Name: HAIDER JAILBREAK
 - Short name: HJ
-- Mission: create an independently engineered, documented PS4 research and homebrew toolkit.
-- Starting point: zero; GoldHEN is not a code or runtime dependency.
+- Mission: create an independently engineered, documented PS4 research and diagnostics project.
+- Starting point: zero; no GoldHEN code or runtime dependency.
 
 ## Initial scope
 - Firmware and console-model compatibility catalogue.
 - Read-only device/environment information where safely and legitimately available.
-- Research documentation and reproducible test records.
-- Homebrew/plugin inventory and management design.
-- Browser dashboard and desktop developer tooling.
+- Research documentation, source lineage, and reproducible passive test records.
+- Browser research dashboard and desktop/iPhone diagnostic tooling.
+- Independent HAIDER components only where supported by documented evidence and review.
 
-## Out of scope for the foundation milestone
-- Claiming a working jailbreak.
-- Shipping or redistributing third-party payloads.
+## Explicit exclusions
+- GoldHEN or third-party HEN integration, management, loading, or activation.
+- Claiming a working jailbreak without independently reproducible hardware evidence.
+- Shipping or redistributing third-party payloads without provenance and licensing review.
 - Bypassing account protections, DRM, or online-service security.
-- Running unverified exploit code on a primary console.
+- Running unverified code on a primary console.
 
 ## Day 1 definition of done
 - [x] Project identity and scope documented.
