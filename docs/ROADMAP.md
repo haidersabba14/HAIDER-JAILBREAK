@@ -21,6 +21,7 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [x] Define passive DeviceInfo data contract and unknown-state behavior.
 - [x] Add a strict parser for documented, user-supplied diagnostic text and synthetic fixtures.
 - [x] Collect and document public community references for the reported PS4 13.02–13.52 Slopkit/Relapse research.
+- [x] Add a primary raw13g maintainer-status reference while keeping its self-reported hardware claim at low confidence pending independent artifacts.
 - [x] Distinguish third-party research claims from HAIDER implementation and hardware validation.
 - [x] Review public repository metadata, license presence, release provenance, and Git object pins. No reuse authorized; binary-byte SHA-256 remains unverified.
 - [ ] Resolve contradictory public test-status statements using attributable primary evidence.
