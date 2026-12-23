@@ -4,34 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b12">
+  <meta name="description" content="HAIDER JAILBREAK: منصة أبحاث وتوافق وتشخيص مستقلة لأجهزة PS4.">
   <title>HAIDER JAILBREAK</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="mark">HJ</div>
-    <div><strong>HAIDER JAILBREAK</strong><small>منصة أبحاث وأدوات PS4</small></div>
-    <span class="status">نسخة تجريبية 0.1</span>
+    <div><strong>HAIDER JAILBREAK</strong><small>منصة أبحاث وتشخيص مستقلة لـ PS4</small></div>
+    <span class="status">Research build 0.2</span>
   </header>
   <main>
     <section class="hero">
       <p class="eyebrow">INDEPENDENT PS4 RESEARCH</p>
       <h1>مركز HAIDER</h1>
-      <p>لوحة معلومات محلية لعرض حالة المشروع وسجل التوافق. هذه الصفحة لا تنفّذ جيلبريك ولا تشغّل استغلالات.</p>
+      <p>لوحة معلومات للمصادر، توافق Firmware، وسجلات الاختبار. هذه النسخة لا تشغّل جيلبريك ولا تنفّذ استغلالات أو Payloads.</p>
     </section>
     <section class="grid">
-      <article><h2>حالة النواة</h2><strong class="value">0.1.0</strong><p>مكتبة أولية واختبارات أساسية.</p></article>
-      <article><h2>سجل Firmware</h2><strong class="value">غير مؤكد</strong><p>لا توجد حالياً سجلات توافق مؤكدة.</p></article>
-      <article><h2>حالة الجهاز</h2><strong class="value">غير متصل</strong><p>لا يتم جمع بيانات الجهاز تلقائياً.</p></article>
-      <article><h2>GoldHEN</h2><strong class="value">بحث مجتمعي</strong><p>13.52 مذكور في مصدر طرف ثالث، دون تحقق أو تحميل من HAIDER.</p></article>
-      <article><h2>اختبارات الاستقرار</h2><strong class="value">غير منفذة</strong><p>تم تجهيز نموذج سجلات وفاحص آلي، ولا توجد نتائج جهاز فعلية.</p></article>
+      <article><h2>نواة HAIDER</h2><strong class="value">0.3.0</strong><p>مكتبة C++ مستقلة مع اختبارات آلية.</p></article>
+      <article><h2>سجل Firmware</h2><strong class="value">بحث فقط</strong><p>الادعاءات المجتمعية لا تُعرض كتوافق مؤكد.</p></article>
+      <article><h2>حالة الجهاز</h2><strong class="value">غير متصل</strong><p>لا يوجد اتصال فعلي بوحدة PS4 حالياً.</p></article>
+      <article><h2>محرك الاستغلال</h2><strong class="value">غير مكتمل</strong><p>لا توجد سلسلة استغلال أصلية منفذة داخل HAIDER.</p></article>
+      <article><h2>Bridge</h2><strong class="value">0.1.2</strong><p>واجهة محلية للقراءة فقط، ولا تتصل بوحدة PS4.</p></article>
+      <article><h2>اختبارات الجهاز</h2><strong class="value">لم تُنفذ</strong><p>اختبارات CI ناجحة، لكن لا توجد نتائج اختبار على جهاز فعلي.</p></article>
     </section>
     <section class="notice">
       <h2>تنبيه الدقة</h2>
-      <p>رقم إصدار النظام وحده لا يثبت قابلية الجيلبريك. لا تعتبر أي حالة مؤكدة إلا بوجود مصدر واختبار قابلين لإعادة التحقق.</p>
+      <p>رقم إصدار النظام أو نجاح اختبارات CI لا يثبت قابلية الجيلبريك. لا نعلن دعم جهاز قبل وجود سجل اختبار مستقل قابل لإعادة التحقق.</p>
     </section>
-    <section class="notice"><h2>إدارة المصادر</h2><p>سجل GoldHEN يحفظ بيانات المصدر والإصدار فقط. لا يوجد Payload Loader أو تفعيل تلقائي.</p><p><a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/blob/main/data/goldhen/registry.json">سجل GoldHEN</a> · <a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/tree/main/data/stability">سجل اختبارات الاستقرار</a></p><p><a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/blob/main/docs/FIRMWARE_COMPATIBILITY_ROUTING.md">توافق Firmware</a> · <a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/blob/main/docs/BRIDGE_PAIRING_AND_AUTH.md">اقتران Bridge</a></p></section>
-    <footer>HAIDER JAILBREAK · Research build · 2026</footer>
+    <section class="notice">
+      <h2>وثائق المشروع</h2>
+      <p><a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/blob/main/docs/HAIDER_JAILBREAK_ARCHITECTURE.md">معمارية HAIDER</a> · <a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/blob/main/docs/FIRMWARE_COMPATIBILITY_ROUTING.md">توافق Firmware</a></p>
+      <p><a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/blob/main/research/EXPLOIT_RESEARCH_13_52.md">بحث 13.52</a> · <a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/tree/main/data/stability">سجلات الاختبار</a></p>
+      <p><a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/actions">نتائج GitHub Actions</a> · <a href="https://github.com/haidersabba14/HAIDER-JAILBREAK/blob/main/docs/ROADMAP.md">خارطة الطريق</a></p>
+    </section>
+    <footer>HAIDER JAILBREAK · Independent research build · 2026</footer>
   </main>
 </body>
 </html>
