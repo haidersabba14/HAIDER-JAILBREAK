@@ -34,7 +34,7 @@ class FirmwareCompatibilityTests(unittest.TestCase):
 
     def test_unicode_en_dash_range_is_recognized(self):
         self.ev.write_text(json.dumps({"claims": [{
-            "id": "en-dash", "claim": "Research covers firmware 13.02–13.52",
+            "id": "en-dash", "status": "community-reported", "claim": "Research covers firmware 13.02–13.52",
             "source_url": "https://example.org/research"
         }]}))
         result = assess_compatibility("PS4 Pro", "13.50", self.cat, self.ev)
@@ -51,7 +51,7 @@ class FirmwareCompatibilityTests(unittest.TestCase):
 
     def test_version_ranges_compare_numeric_components(self):
         self.ev.write_text(json.dumps({"claims": [{
-            "id": "range", "claim": "Research covers 13.2 through 13.10",
+            "id": "range", "status": "community-reported", "claim": "Research covers 13.2 through 13.10",
             "source_url": "https://example.org/research"
         }]}))
         inside = assess_compatibility("PS4 Pro", "13.9", self.cat, self.ev)
