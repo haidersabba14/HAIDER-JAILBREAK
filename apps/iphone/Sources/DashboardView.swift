@@ -162,7 +162,10 @@ struct DashboardView: View {
                 isBusy = false
                 guard error == nil, let http = response as? HTTPURLResponse,
                       (200...299).contains(http.statusCode), let data,
-                      let payload = try? JSONDecoder().decode(BridgeStatus.self, from: data) else {
+                      let payload = try? JSONDecoder().decode(BridgeStatus.self, from: data),
+                      payload.bridge == "HAIDER PS4 Bridge",
+                      payload.state == "service_ready",
+                      !payload.version.isEmpty else {
                     bridgeText = "غير متاح"
                     statusText = "غير متصل"
                     model = "غير معروف"
@@ -173,7 +176,7 @@ struct DashboardView: View {
                 }
 
                 bridgeText = "متاح"
-                bridgeVersion = payload.version ?? "غير معروف"
+                bridgeVersion = payload.version
                 if payload.connectionState == "connected", let device = payload.device {
                     statusText = "متصل"
                     model = device.model ?? "غير معروف"
@@ -189,14 +192,16 @@ struct DashboardView: View {
 }
 
 private struct BridgeStatus: Decodable {
-    let bridge: String?
-    let version: String?
-    let connectionState: String?
+    let bridge: String
+    let version: String
+    let state: String
+    let connectionState: String
     let device: DeviceStatus?
 
     enum CodingKeys: String, CodingKey {
         case bridge
         case version
+        case state
         case connectionState = "connection_state"
         case device
     }
