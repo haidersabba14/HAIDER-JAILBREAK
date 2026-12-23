@@ -11,6 +11,9 @@ class FirmwareCompatibilityTests(unittest.TestCase):
  def test_community_claim_is_not_compatibility(self):
   r=assess_compatibility("PS4 Fat","13.52",self.cat,self.ev)
   self.assertEqual(r["status"],"community-research-only"); self.assertEqual(choose_research_route(r),"manual-source-review")
+ def test_firmware_inside_documented_range_is_research_only(self):
+  r=assess_compatibility("PS4 Slim","13.50",self.cat,self.ev)
+  self.assertEqual(r["status"],"community-research-only")
  def test_unknown_firmware(self):
   self.assertEqual(assess_compatibility("PS4 Pro","99.99",self.cat,self.ev)["status"],"no-record")
  def test_bad_model(self):
