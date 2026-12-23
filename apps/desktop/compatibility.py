@@ -50,15 +50,27 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
     def version_tuple(value):
         return tuple(int(part) for part in value.split("."))
 
+    def compare_versions(left, right):
+        a, b = version_tuple(left), version_tuple(right)
+        width = max(len(a), len(b))
+        a += (0,) * (width - len(a))
+        b += (0,) * (width - len(b))
+        return (a > b) - (a < b)
+
     def claim_covers(claim, requested):
-        ranges = re.findall(
-            r"([0-9]+(?:\.[0-9]+)*)\s*(?:through|to|-|–|—)\s*([0-9]+(?:\.[0-9]+)*)",
-            claim, flags=re.IGNORECASE,
+        range_pattern = (
+            r"(?<![0-9.])([0-9]+(?:\.[0-9]+)*)\s*"
+            r"(?:through|to|-|–|—)\s*([0-9]+(?:\.[0-9]+)*)(?![0-9.])"
         )
-        if requested in claim:
+        ranges = re.findall(range_pattern, claim, flags=re.IGNORECASE)
+        exact_pattern = rf"(?<![0-9.]){re.escape(requested)}(?![0-9.])"
+        if re.search(exact_pattern, claim):
             return True
-        target = version_tuple(requested)
-        return any(version_tuple(low) <= target <= version_tuple(high) for low, high in ranges)
+        return any(
+            compare_versions(low, requested) <= 0
+            and compare_versions(requested, high) <= 0
+            for low, high in ranges
+        )
 
     community = [
         claim for claim in evidence["claims"]
