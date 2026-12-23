@@ -14,17 +14,17 @@ Independent PS4 security-research and homebrew tooling project, built from zero.
 - Strict parser for the documented user-supplied diagnostic text format, with negative and positive tests. No automatic console probing.
 - Read-only Firmware Engine for exact model/firmware catalogue lookups, with explicit unverified/not-listed states and unit tests.
 - Firmware catalogue JSON structure/policy validator and automated CI tests.
-- Initial cross-platform Desktop Edition prototype in `apps/desktop/`, with local diagnostic-file loading and parser tests.
+- Initial cross-platform Desktop Edition prototype in `apps/desktop/`, with local diagnostic-file loading and parser tests.\n- Local read-only PS4 Bridge API scaffold in `bridge/`, with health/status endpoints and automated HTTP tests; it does not connect to a real console yet.
 
 ## Build and test
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-python3 -m unittest discover -s tests -p 'desktop_test.py' -v
+python3 -m unittest discover -s tests -p 'desktop_test.py' -v\npython3 -m unittest discover -s tests -p 'bridge_test.py' -v
 ```
 
-## Run Desktop Edition
+## Run local PS4 Bridge\nPython 3.10+:\n```sh\npython3 bridge/haider_bridge.py\n```\nOpen `http://127.0.0.1:8787/health` or `http://127.0.0.1:8787/api/v1/status`. This is a localhost-only, read-only scaffold and does not connect to a PS4. See [Bridge implementation](docs/PS4_BRIDGE_IMPLEMENTATION.md).\n\n## Run Desktop Edition
 Python 3.10+ with Tkinter:
 ```sh
 python apps/desktop/haider_desktop.py
