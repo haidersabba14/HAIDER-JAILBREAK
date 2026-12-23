@@ -2,7 +2,7 @@
 
 Independent PS4 security-research and homebrew tooling project, built from zero.
 
-> **Current status: Foundation v0.2.0.** This repository does not contain a jailbreak, exploit, kernel payload, or confirmed firmware compatibility.
+> **Current status: Foundation v0.3.0.** This repository does not contain a jailbreak, exploit, kernel payload, or confirmed firmware compatibility.
 
 ## What exists now
 - Portable C++17 core library for strict dotted-version input validation.
@@ -11,7 +11,7 @@ Independent PS4 security-research and homebrew tooling project, built from zero.
 - Firmware research JSON Schema and an empty catalogue.
 - Static Arabic RTL browser dashboard in `apps/ps4-web/`.
 - Passive device-information data contract.
-- Strict parser for the documented user-supplied diagnostic text format, with negative and positive tests. No automatic console probing.
+- Strict parser for the documented user-supplied diagnostic text format, with negative and positive tests. No automatic console probing.\n- Read-only Firmware Engine for exact model/firmware catalogue lookups, with explicit unverified/not-listed states and unit tests.
 
 ## Build and test
 ```sh
@@ -33,4 +33,4 @@ ctest --test-dir build --output-on-failure
 2. **Desktop tooling:** planned, not implemented.
 3. **iPhone Edition:** SwiftUI dashboard prototype and unsigned IPA build workflow; console Bridge is not implemented. See [iPhone Edition](apps/iphone/README.md) and [Bridge API Contract](docs/PS4_BRIDGE_API.md).\n4. **Shared core and research data:** initial implementation is in place.
 
-The dashboard is not a jailbreak launcher. This repository currently has no exploit implementation. See [Diagnostic Export Format](docs/DIAGNOSTIC_EXPORT_FORMAT.md), [Architecture](docs/ARCHITECTURE.md), [Core Contracts](docs/CORE_CONTRACTS.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
+The dashboard is not a jailbreak launcher. This repository currently has no exploit implementation. See [Firmware Engine](docs/FIRMWARE_ENGINE.md), [Diagnostic Export Format](docs/DIAGNOSTIC_EXPORT_FORMAT.md), [Architecture](docs/ARCHITECTURE.md), [Core Contracts](docs/CORE_CONTRACTS.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
