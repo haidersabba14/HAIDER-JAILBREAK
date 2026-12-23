@@ -41,6 +41,11 @@ class StabilityRecordTests(unittest.TestCase):
         item["result"] = "pass"
         self.assertEqual(self.run_record(item), 1)
 
+    def test_fail_also_requires_reviewer_and_evidence(self):
+        item = self.record()
+        item["result"] = "fail"
+        self.assertEqual(self.run_record(item), 1)
+
     def test_invalid_firmware_rejected(self):
         item = self.record()
         item["firmware"] = "13.x"
@@ -50,6 +55,27 @@ class StabilityRecordTests(unittest.TestCase):
         item = self.record()
         item["test_type"] = "kernel-exploit"
         self.assertEqual(self.run_record(item), 1)
+
+    def test_malformed_model_rejected_without_crash(self):
+        item = self.record()
+        item["console_model"] = []
+        self.assertEqual(self.run_record(item), 1)
+
+    def test_malformed_environment_enum_rejected_without_crash(self):
+        item = self.record()
+        item["environment"]["network"] = []
+        self.assertEqual(self.run_record(item), 1)
+
+    def test_non_https_evidence_rejected(self):
+        item = self.record()
+        item["evidence_links"] = ["http://example.org/report"]
+        self.assertEqual(self.run_record(item), 1)
+
+    def test_duplicate_test_ids_rejected_across_files(self):
+        item = self.record()
+        (validator.RECORD_DIR / "one.json").write_text(json.dumps(item), encoding="utf-8")
+        (validator.RECORD_DIR / "two.json").write_text(json.dumps(item), encoding="utf-8")
+        self.assertEqual(validator.main(), 1)
 
 
 if __name__ == "__main__":
