@@ -2,7 +2,7 @@
 
 Independent PS4 security-research and homebrew tooling project, built from zero.
 
-> **Current status: Foundation v0.3.0 + Desktop prototype.** This repository does not contain a jailbreak, exploit, kernel payload, or confirmed firmware compatibility.
+> **Current status: Foundation v0.3.0 + Desktop prototype + Bridge scaffold.** This repository does not contain an original jailbreak, exploit, kernel payload, or physically verified firmware compatibility.
 
 ## What exists now
 - Portable C++17 core library for strict dotted-version input validation.
@@ -14,17 +14,27 @@ Independent PS4 security-research and homebrew tooling project, built from zero.
 - Strict parser for the documented user-supplied diagnostic text format, with negative and positive tests. No automatic console probing.
 - Read-only Firmware Engine for exact model/firmware catalogue lookups, with explicit unverified/not-listed states and unit tests.
 - Firmware catalogue JSON structure/policy validator and automated CI tests.
-- Initial cross-platform Desktop Edition prototype in `apps/desktop/`, with local diagnostic-file loading and parser tests.\n- Local read-only PS4 Bridge API scaffold in `bridge/`, with health/status endpoints and automated HTTP tests; it does not connect to a real console yet.
+- Initial cross-platform Desktop Edition prototype in `apps/desktop/`, with local diagnostic-file loading and parser tests.
+- Local read-only PS4 Bridge API scaffold in `bridge/`, with health/status endpoints and automated HTTP tests; it does not connect to a real console yet.
+- Public PS4 13.52 exploit-scene research notes in `research/EXPLOIT_RESEARCH_13_52.md`. These notes document third-party claims and do not represent a HAIDER exploit implementation or hardware test.
 
 ## Build and test
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-python3 -m unittest discover -s tests -p 'desktop_test.py' -v\npython3 -m unittest discover -s tests -p 'bridge_test.py' -v
+python3 -m unittest discover -s tests -p 'desktop_test.py' -v
+python3 -m unittest discover -s tests -p 'bridge_test.py' -v
 ```
 
-## Run local PS4 Bridge\nPython 3.10+:\n```sh\npython3 bridge/haider_bridge.py\n```\nOpen `http://127.0.0.1:8787/health` or `http://127.0.0.1:8787/api/v1/status`. This is a localhost-only, read-only scaffold and does not connect to a PS4. See [Bridge implementation](docs/PS4_BRIDGE_IMPLEMENTATION.md).\n\n## Run Desktop Edition
+## Run local PS4 Bridge
+Python 3.10+:
+```sh
+python3 bridge/haider_bridge.py
+```
+Open `http://127.0.0.1:8787/health` or `http://127.0.0.1:8787/api/v1/status`. This is a localhost-only, read-only scaffold and does not connect to a PS4. See [Bridge implementation](docs/PS4_BRIDGE_IMPLEMENTATION.md).
+
+## Run Desktop Edition
 Python 3.10+ with Tkinter:
 ```sh
 python apps/desktop/haider_desktop.py
@@ -44,4 +54,4 @@ python apps/desktop/haider_desktop.py
 3. **iPhone Edition:** SwiftUI dashboard prototype and unsigned IPA build workflow; console Bridge is not implemented. See [iPhone Edition](apps/iphone/README.md) and [Bridge API Contract](docs/PS4_BRIDGE_API.md).
 4. **Shared core and research data:** initial implementation is in place.
 
-The dashboard is not a jailbreak launcher. This repository currently has no exploit implementation. See [Firmware Engine](docs/FIRMWARE_ENGINE.md), [Diagnostic Export Format](docs/DIAGNOSTIC_EXPORT_FORMAT.md), [Architecture](docs/ARCHITECTURE.md), [Core Contracts](docs/CORE_CONTRACTS.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
+The dashboard is not a jailbreak launcher. This repository currently has no exploit implementation. See [13.52 Exploit Research](research/EXPLOIT_RESEARCH_13_52.md), [Firmware Engine](docs/FIRMWARE_ENGINE.md), [Diagnostic Export Format](docs/DIAGNOSTIC_EXPORT_FORMAT.md), [Architecture](docs/ARCHITECTURE.md), [Core Contracts](docs/CORE_CONTRACTS.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
