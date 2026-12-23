@@ -3,17 +3,17 @@
 ```text
 HAIDER JAILBREAK
 ├── apps/
-│   ├── ps4-web/          # Browser dashboard; no exploit implementation in v0
+│   ├── ps4-web/          # Research dashboard; no exploit launcher
+│   ├── iphone/           # Companion dashboard prototype
 │   └── desktop/          # Developer and diagnostics UI
 ├── core/
-│   ├── compatibility/    # Firmware/model capability records
-│   ├── device-info/      # Read-only environment data abstractions
-│   └── update/           # Verified update metadata design
-├── research/
-│   ├── notes/            # Research logs and references
-│   └── test-cases/       # Authorized, reproducible test plans
+│   ├── compatibility/    # Evidence-aware firmware/model lookup
+│   └── device-info/      # Read-only environment data abstractions
+├── bridge/               # Localhost-only read-only API scaffold
+├── research/              # Source lineage, claims, and test evidence
 ├── data/
-│   └── firmware/         # Versioned compatibility catalogue
+│   ├── firmware/         # Validated compatibility catalogue
+│   └── stability/        # Passive observation records
 ├── docs/
 └── tests/
 ```
@@ -25,14 +25,15 @@ HAIDER JAILBREAK
 - Treat external files and payloads as untrusted until verified.
 - Record provenance, version, hash, license, and test evidence for dependencies.
 - Do not infer exploitability from a firmware number alone.
+- Do not convert community claims into device-test results.
+- GoldHEN and third-party HEN integration or activation are outside project scope.
 
-## Initial firmware record model
-- `version`
-- `console_models`
-- `published_date` (if verified)
-- `known_status` (`unknown`, `researched`, `tested`, `confirmed`)
-- `evidence[]`
-- `last_verified`
-- `notes`
+## Firmware evidence states
+- unknown
+- researching
+- community-reported
+- independently-tested
+- reproduced
 
-No firmware compatibility entries are asserted in this initial scaffold.
+There is no generic confirmed state. Independent states require attributable
+test metadata and still do not establish jailbreak functionality.
