@@ -106,6 +106,25 @@ class FirmwareCompatibilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assess_compatibility("PS4 Pro", "13.52", self.cat, self.ev)
 
+
+    def test_malformed_claim_status_does_not_crash(self):
+        self.ev.write_text(json.dumps({"claims": [{
+            "id": "bad-status", "status": [],
+            "claim": "Research reports firmware 13.52",
+            "source_url": "https://example.org/research"
+        }]}))
+        result = assess_compatibility("PS4 Pro", "13.52", self.cat, self.ev)
+        self.assertEqual(result["status"], "no-record")
+
+    def test_malformed_catalogue_evidence_state_is_rejected(self):
+        record = {
+            "model": "PS4 Pro", "firmware": "13.52",
+            "evidence": [], "source_url": "", "verified_on": ""
+        }
+        self.cat.write_text(json.dumps({"schema_version": 1, "records": [record]}))
+        with self.assertRaises(ValueError):
+            assess_compatibility("PS4 Pro", "13.52", self.cat, self.ev)
+
     def test_unknown_firmware(self):
         self.assertEqual(
             assess_compatibility("PS4 Pro", "99.99", self.cat, self.ev)["status"],
