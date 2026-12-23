@@ -1,0 +1,49 @@
+name: HAIDER Desktop Builds
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "desktop-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: haider-desktop-windows
+            executable: dist/HAIDER-JAILBREAK.exe
+          - os: macos-15
+            artifact: haider-desktop-macos
+            executable: dist/HAIDER-JAILBREAK
+          - os: ubuntu-latest
+            artifact: haider-desktop-linux
+            executable: dist/HAIDER-JAILBREAK
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packager
+        run: python -m pip install --upgrade pip pyinstaller
+      - name: Build standalone desktop app
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name HAIDER-JAILBREAK apps/desktop/haider_desktop.py
+      - name: Verify packaged executable exists
+        shell: bash
+        run: test -f "${{ matrix.executable }}"
+      - name: Upload desktop build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.executable }}
+          if-no-files-found: error
+          retention-days: 30
