@@ -1,7 +1,9 @@
 """Evidence-aware firmware assessment. Never selects or launches exploits."""
 import json
 import re
+from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 MODEL_SET = {"PS4 Fat", "PS4 Slim", "PS4 Pro"}
 VERSION_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)*$")
@@ -20,6 +22,41 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
     if not isinstance(evidence, dict) or not isinstance(evidence.get("claims"), list):
         raise ValueError("Invalid research evidence register.")
 
+    def valid_https_url(value):
+        if not isinstance(value, str) or not value:
+            return False
+        try:
+            parsed = urlsplit(value)
+            return parsed.scheme == "https" and bool(parsed.netloc) and not any(c.isspace() for c in value)
+        except ValueError:
+            return False
+
+    def validate_exact_record(record):
+        state = record.get("evidence")
+        allowed = {"unknown", "researching", "community-reported", "independently-tested", "reproduced"}
+        if state not in allowed:
+            raise ValueError("Unsupported catalogue evidence state.")
+        source = record.get("source_url")
+        if state in {"community-reported", "independently-tested", "reproduced"}:
+            if not valid_https_url(source):
+                raise ValueError("Evidence state requires an absolute HTTPS source_url.")
+        elif source != "" and not valid_https_url(source):
+            raise ValueError("source_url must be empty or an absolute HTTPS URL.")
+        verified = record.get("verified_on")
+        if state in {"independently-tested", "reproduced"}:
+            required = ("test_id", "console_model_code", "test_method", "result_summary", "reviewer")
+            if any(not isinstance(record.get(field), str) or not record[field].strip() for field in required):
+                raise ValueError("Independent evidence requires complete attributable test metadata.")
+            try:
+                date.fromisoformat(verified)
+            except (TypeError, ValueError):
+                raise ValueError("Independent evidence requires verified_on in YYYY-MM-DD format.")
+        elif verified != "":
+            try:
+                date.fromisoformat(verified)
+            except (TypeError, ValueError):
+                raise ValueError("verified_on must be empty or a valid YYYY-MM-DD date.")
+
     matches = [
         record for record in catalogue["records"]
         if isinstance(record, dict)
@@ -30,8 +67,10 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
         raise ValueError("Duplicate model/firmware records must be resolved.")
     if matches:
         record = matches[0]
+        validate_exact_record(record)
         state = record.get("evidence", "unknown")
         labels = {
+            "community-reported": ("community-research-only", "ادعاء مجتمعي فقط، وليس إثبات توافق."),
             "unknown": ("unknown", "لا توجد أدلة كافية."),
             "researching": ("research-in-progress", "الإصدار قيد البحث."),
             "community-reported": ("community-research-only", "ادعاء مجتمعي فقط، وليس إثبات توافق."),
@@ -72,9 +111,13 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
             for low, high in ranges
         )
 
+    # Rejected or malformed records must never influence a compatibility result.
     community = [
         claim for claim in evidence["claims"]
-        if isinstance(claim, dict) and isinstance(claim.get("claim"), str)
+        if isinstance(claim, dict)
+        and claim.get("status") in {"community-documented", "community-reported"}
+        and isinstance(claim.get("claim"), str)
+        and valid_https_url(claim.get("source_url"))
         and claim_covers(claim["claim"], firmware)
     ]
     if community:
