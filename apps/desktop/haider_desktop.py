@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import tkinter as tk
+import sys
 from tkinter import filedialog, messagebox
 from pathlib import Path
 
 from diagnostic_parser import parse_report
 from compatibility import assess_compatibility
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
 
 
 class HaiderDesktop(tk.Tk):
