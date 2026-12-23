@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
@@ -37,6 +38,11 @@ def status_payload() -> dict[str, Any]:
         },
         "notice": "No console endpoint is configured. No device discovery or probing is performed.",
     }
+
+
+class IPv6ThreadingHTTPServer(ThreadingHTTPServer):
+    """IPv6 loopback server for the explicitly supported ::1 bind."""
+    address_family = socket.AF_INET6
 
 
 class BridgeHandler(BaseHTTPRequestHandler):
@@ -86,7 +92,8 @@ def main() -> None:
         parser.error("--host must be localhost or a loopback IP; network access is disabled until authentication is implemented")
     if not 1 <= args.port <= 65535:
         parser.error("--port must be between 1 and 65535")
-    server = ThreadingHTTPServer((args.host, args.port), BridgeHandler)
+    server_class = IPv6ThreadingHTTPServer if ":" in args.host else ThreadingHTTPServer
+    server = server_class((args.host, args.port), BridgeHandler)
     print(f"HAIDER PS4 Bridge {BRIDGE_VERSION} listening on http://{args.host}:{args.port}")
     try:
         server.serve_forever()
