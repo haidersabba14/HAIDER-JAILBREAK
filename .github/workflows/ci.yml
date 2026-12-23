@@ -69,6 +69,8 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'stability_records_test.py' -v
       - name: Run stability report tests
         run: python3 -m unittest discover -s tests -p 'stability_report_test.py' -v
+      - name: Run stability ingestion tests
+        run: python3 -m unittest discover -s tests -p 'stability_ingest_test.py' -v
       - name: Generate stability report
         run: |
           mkdir -p build
