@@ -9,7 +9,7 @@ import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
-BRIDGE_VERSION = "0.1.1"
+BRIDGE_VERSION = "0.1.2"
 
 
 def is_loopback_host(host: str) -> bool:
@@ -26,7 +26,7 @@ def status_payload() -> dict[str, Any]:
     return {
         "bridge": "HAIDER PS4 Bridge",
         "version": BRIDGE_VERSION,
-        "state": "ready",
+        "state": "service_ready",
         "connection_state": "not_connected",
         "device": None,
         "capabilities": {
@@ -58,6 +58,8 @@ class BridgeHandler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
         self.end_headers()
         self.wfile.write(body)
 
