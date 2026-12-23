@@ -44,6 +44,7 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [x] Build the read-only localhost Bridge scaffold.
 - [x] Add validated stability-record format and host-side completeness checks.
 - [x] Harden stability evidence validation against malformed fields, non-HTTPS links, duplicate IDs, and unsupported active-test labels.
+- [x] Require exact console model code, test method, observation, reviewer, and HTTPS evidence for every executed stability record.
 - [ ] Design and independently review authenticated LAN pairing before enabling Wi-Fi connectivity.
 - [ ] Implement an authorized, read-only PS4-side status integration.
 - [ ] Perform physical-device validation and independent review before any jailbreak release claim.
