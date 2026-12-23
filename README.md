@@ -14,7 +14,7 @@ Independent PS4 security-research and homebrew tooling project, built from zero.
 - GoldHEN metadata registry plus local SHA-256 verification CLI. It never loads or executes GoldHEN.
 - Read-only localhost Bridge API scaffold. It does not connect to a real PS4.
 - iPhone SwiftUI dashboard prototype and unsigned IPA workflow.
-- Non-destructive stability record template and validator. No physical PS4 stability test is claimed.
+- Non-destructive stability record template, validator, and Markdown report generator. No physical PS4 stability test is claimed.
 - Bridge pairing/authentication design and preview release checklist.
 
 ## Build and test
@@ -27,6 +27,7 @@ python3 scripts/validate_firmware_catalogue.py
 python3 scripts/validate_research_evidence.py
 python3 scripts/validate_goldhen_registry.py
 python3 scripts/validate_stability_records.py
+python3 scripts/stability_report.py --output stability-report.md
 python3 scripts/goldhen_manager.py --list
 ```
 
