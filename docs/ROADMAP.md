@@ -38,7 +38,7 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [x] Make the runtime resolver fail closed on rejected/malformed research claims and incomplete independent-test records.
 - [ ] Specify original HAIDER module boundaries and interfaces in detail.
 - [x] Add provenance-aware research records with explicit confidence and source-lineage labels (unresolved relationships remain marked unknown).
-- [ ] Add reproducible test-report ingestion and validation.
+- [x] Add reproducible test-report ingestion and validation for passive stability records.
 - [ ] Develop original components only where technically justified and supported by reproducible evidence.
 
 ## Phase 4 — Diagnostics and device validation
