@@ -52,6 +52,16 @@
       "review_note": "Secondary community-maintained reference; useful for cross-checking labels, not proof of HAIDER or device-level success.",
       "confidence": "low",
       "lineage_status": "not-established"
+    },
+    {
+      "id": "raw13g-maintainer-status",
+      "claim": "The raw13g primary repository's firmware status comments describe 13.52 as live on hardware and separately label other validation as offline-only; these are maintainer-authored claims, not independently audited test artifacts.",
+      "status": "community-reported",
+      "source_url": "https://github.com/raw13g/raw13g.github.io/blob/main/ps4_offsets.js",
+      "source_type": "third-party-project",
+      "review_note": "Primary maintainer source is more informative than a mirror, but the status comments alone do not expose independently reproducible per-console logs. Do not elevate to HAIDER verification.",
+      "confidence": "low",
+      "lineage_status": "not-established"
     }
   ],
   "haider_validation": {
