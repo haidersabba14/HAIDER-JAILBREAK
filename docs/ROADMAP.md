@@ -33,6 +33,7 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 ## Phase 3 — Independent HAIDER components
 - [x] Build the non-invasive C++17 core and host-side validation tests.
 - [x] Build the evidence-aware firmware compatibility resolver.
+- [x] Make the runtime resolver fail closed on rejected/malformed research claims and incomplete independent-test records.
 - [ ] Specify original HAIDER module boundaries and interfaces in detail.
 - [x] Add provenance-aware research records with explicit confidence and source-lineage labels (unresolved relationships remain marked unknown).
 - [ ] Add reproducible test-report ingestion and validation.
