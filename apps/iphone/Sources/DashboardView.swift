@@ -2,9 +2,11 @@ import SwiftUI
 
 struct DashboardView: View {
     @State private var host = "192.168.1.100"
+    @State private var bridgeText = "غير متاح"
     @State private var statusText = "غير متصل"
     @State private var firmware = "غير معروف"
     @State private var model = "غير معروف"
+    @State private var bridgeVersion = "غير معروف"
     @State private var isBusy = false
     @State private var errorText: String?
 
@@ -18,7 +20,12 @@ struct DashboardView: View {
                     connectionCard
                     statusCard
                     toolsGrid
-                    Text("يتطلب التطبيق خدمة Bridge محلية على PS4. لا يتم تشغيل exploits أو تعديل النظام من هذا التطبيق.")
+                    Text("مهم: إصدار Bridge الحالي يستمع إلى localhost فقط، لذلك لا يمكن الوصول إليه من iPhone عبر Wi-Fi. اتصال الشبكة يحتاج إصداراً لاحقاً مع مصادقة ومراجعة أمنية.")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal)
+                    Text("التطبيق لا يشغّل exploits ولا يعدّل نظام PS4.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -54,7 +61,7 @@ struct DashboardView: View {
             }
             Text("HAIDER JAILBREAK")
                 .font(.system(size: 27, weight: .black))
-            Text("PS4 companion • Local network")
+            Text("PS4 companion • Read-only status")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -64,7 +71,7 @@ struct DashboardView: View {
 
     private var connectionCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("اتصال PS4", systemImage: "wifi")
+            Label("عنوان Bridge", systemImage: "wifi")
                 .font(.headline)
             TextField("عنوان IP مثل 192.168.1.100", text: $host)
                 .textInputAutocapitalization(.never)
@@ -74,7 +81,7 @@ struct DashboardView: View {
             Button(action: connect) {
                 HStack {
                     if isBusy { ProgressView().tint(.white) }
-                    Text(isBusy ? "جاري الفحص..." : "فحص الاتصال")
+                    Text(isBusy ? "جاري الفحص..." : "فحص Bridge")
                         .fontWeight(.bold)
                 }
                 .frame(maxWidth: .infinity)
@@ -89,12 +96,14 @@ struct DashboardView: View {
 
     private var statusCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Label("حالة الجهاز", systemImage: "gamecontroller")
+            Label("حالة الاتصال", systemImage: "gamecontroller")
                 .font(.headline)
-            statusRow("الاتصال", statusText)
+            statusRow("خدمة Bridge", bridgeText)
+            statusRow("اتصال PS4", statusText)
+            statusRow("إصدار Bridge", bridgeVersion)
             statusRow("الموديل", model)
             statusRow("Firmware", firmware)
-            statusRow("حالة GoldHEN", "غير متاحة حتى يوفّر Bridge بيانات موثوقة")
+            statusRow("GoldHEN", "غير متاح بدون مصدر موثوق")
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -106,7 +115,7 @@ struct DashboardView: View {
             Text("الأدوات")
                 .font(.headline)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                toolTile("نقل الملفات", "doc.on.doc", "يتطلب Bridge")
+                toolTile("نقل الملفات", "doc.on.doc", "معطّل")
                 toolTile("مدير الأدوات", "square.grid.2x2", "قريباً")
                 toolTile("معلومات النظام", "info.circle", "قراءة فقط")
                 toolTile("سجل الاتصال", "list.bullet.rectangle", "قريباً")
@@ -135,32 +144,66 @@ struct DashboardView: View {
     }
 
     private func connect() {
-        guard let url = URL(string: "http://\(host):8787/api/v1/status") else {
-            errorText = "عنوان IP غير صالح."
+        let cleanHost = host.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanHost.isEmpty,
+              !cleanHost.contains("/"),
+              !cleanHost.contains(":"),
+              let url = URL(string: "http://\(cleanHost):8787/api/v1/status"),
+              url.host != nil else {
+            errorText = "أدخل عنوان IPv4 أو اسم مضيف صالحاً بدون http أو منفذ."
             return
         }
+
         isBusy = true
         var request = URLRequest(url: url)
         request.timeoutInterval = 4
+        request.cachePolicy = .reloadIgnoringLocalCacheData
         URLSession.shared.dataTask(with: request) { data, response, error in
             DispatchQueue.main.async {
                 isBusy = false
                 guard error == nil, let http = response as? HTTPURLResponse,
                       (200...299).contains(http.statusCode), let data,
-                      let payload = try? JSONDecoder().decode(ConsoleStatus.self, from: data) else {
-                    statusText = "فشل الاتصال"
-                    errorText = "لم يتم العثور على PS4 Bridge على هذا العنوان. تأكد من تشغيل الخدمة على الشبكة نفسها."
+                      let payload = try? JSONDecoder().decode(BridgeStatus.self, from: data) else {
+                    bridgeText = "غير متاح"
+                    statusText = "غير متصل"
+                    model = "غير معروف"
+                    firmware = "غير معروف"
+                    bridgeVersion = "غير معروف"
+                    errorText = "لم يصل رد صالح من Bridge. ملاحظة: الإصدار الحالي يعمل على localhost فقط ولا يقبل اتصالات iPhone عبر الشبكة."
                     return
                 }
-                statusText = "متصل"
-                model = payload.model ?? "غير معروف"
-                firmware = payload.firmware ?? "غير معروف"
+
+                bridgeText = "متاح"
+                bridgeVersion = payload.version ?? "غير معروف"
+                if payload.connectionState == "connected", let device = payload.device {
+                    statusText = "متصل"
+                    model = device.model ?? "غير معروف"
+                    firmware = device.firmware ?? "غير معروف"
+                } else {
+                    statusText = "Bridge متاح، PS4 غير متصل"
+                    model = payload.device?.model ?? "غير معروف"
+                    firmware = payload.device?.firmware ?? "غير معروف"
+                }
             }
         }.resume()
     }
 }
 
-private struct ConsoleStatus: Decodable {
+private struct BridgeStatus: Decodable {
+    let bridge: String?
+    let version: String?
+    let connectionState: String?
+    let device: DeviceStatus?
+
+    enum CodingKeys: String, CodingKey {
+        case bridge
+        case version
+        case connectionState = "connection_state"
+        case device
+    }
+}
+
+private struct DeviceStatus: Decodable {
     let model: String?
     let firmware: String?
 }
