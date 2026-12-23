@@ -35,7 +35,7 @@ def build_report(records):
             lines.append("- Follow-up: failure requires triage before any release claim.")
         lines.append("")
     lines.extend(["", "This report summarizes submitted records only. It does not run tests on a console or prove jailbreak compatibility.", ""])
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 def load_records(directory):
     records = []
