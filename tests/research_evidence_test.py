@@ -24,15 +24,22 @@ class ResearchEvidenceTests(unittest.TestCase):
 
     def valid_data(self):
         return {
-            "schema_version": 1, "reviewed_on": "2026-12-23", "scope": "research only",
+            "schema_version": 1,
+            "reviewed_on": "2026-12-23",
+            "scope": "research only",
             "claims": [{
-                "id": "ps4-1352-test", "claim": "A community source documents a research flow.",
-                "status": "community-documented", "source_url": "https://example.org/source",
-                "source_type": "community-reference", "review_note": "Not independently validated."
+                "id": "ps4-1352-test",
+                "claim": "A community source documents a research claim.",
+                "status": "community-documented",
+                "source_url": "https://example.org/source",
+                "source_type": "community-reference",
+                "review_note": "Not independently validated."
             }],
             "haider_validation": {
-                "original_exploit_implemented": False, "payload_implemented": False,
-                "activation_chain_implemented": False, "physical_console_tested": False,
+                "original_exploit_implemented": False,
+                "payload_implemented": False,
+                "activation_chain_implemented": False,
+                "physical_console_tested": False,
                 "firmware_catalogue_confirmed": False
             }
         }
@@ -54,9 +61,29 @@ class ResearchEvidenceTests(unittest.TestCase):
         data["claims"][0]["source_url"] = "http://example.org"
         self.assertEqual(self.run_data(data), 1)
 
+    def test_relative_url_rejected(self):
+        data = self.valid_data()
+        data["claims"][0]["source_url"] = "https:/missing-host"
+        self.assertEqual(self.run_data(data), 1)
+
+    def test_malformed_status_type_rejected_without_crashing(self):
+        data = self.valid_data()
+        data["claims"][0]["status"] = []
+        self.assertEqual(self.run_data(data), 1)
+
+    def test_invalid_review_date_rejected(self):
+        data = self.valid_data()
+        data["reviewed_on"] = "not-a-date"
+        self.assertEqual(self.run_data(data), 1)
+
     def test_missing_validation_flag_rejected(self):
         data = self.valid_data()
         del data["haider_validation"]["physical_console_tested"]
+        self.assertEqual(self.run_data(data), 1)
+
+    def test_string_validation_flag_rejected(self):
+        data = self.valid_data()
+        data["haider_validation"]["physical_console_tested"] = "false"
         self.assertEqual(self.run_data(data), 1)
 
 
