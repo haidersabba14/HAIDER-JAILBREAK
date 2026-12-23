@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-23",
+  "scope": "PS4 firmware 13.52 public-scene research; not a HAIDER compatibility assertion",
+  "claims": [
+    {
+      "id": "ps4-1352-slopkit-relapse",
+      "claim": "A public third-party host project documents a Slopkit Relapse flow for PS4 firmware 13.02 through 13.52.",
+      "status": "community-documented",
+      "source_url": "https://github.com/eddieygaming/ps4aio",
+      "source_type": "third-party-project",
+      "review_note": "Repository documentation only; HAIDER has not independently validated the flow on hardware."
+    },
+    {
+      "id": "ps4-1352-goldhen-b18-11",
+      "claim": "A third-party host project and secondary reporting identify GoldHEN 2.4b18.11 for firmware 13.52.",
+      "status": "community-reported",
+      "source_url": "https://www.biteyourconsole.net/2026/09/20/goldhen-2-4b18-11-arriva-su-ps4-con-supporto-per-firmware-13-52/",
+      "source_type": "secondary-report",
+      "review_note": "The official GoldHEN releases page reviewed separately does not list 13.52 in its displayed supported-firmware list for v2.4b18. Do not label this third-party 13.52 build as an official upstream release without matching upstream provenance."
+    },
+    {
+      "id": "ps4-1352-exploit-chart",
+      "claim": "The community-maintained exploit chart lists Slopkit and Relapse among the 13.52 research entries.",
+      "status": "community-documented",
+      "source_url": "https://consolemods.org/wiki/PS4%3AExploit_Chart",
+      "source_type": "community-reference",
+      "review_note": "Useful cross-reference, not a physical test report from HAIDER."
+    }
+  ],
+  "haider_validation": {
+    "original_exploit_implemented": false,
+    "payload_implemented": false,
+    "activation_chain_implemented": false,
+    "physical_console_tested": false,
+    "firmware_catalogue_confirmed": false
+  }
+}
