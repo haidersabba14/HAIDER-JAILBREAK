@@ -16,7 +16,7 @@ HAIDER JAILBREAK is an independent project. It is not a GoldHEN fork, derivative
 - Desktop diagnostic viewer with strict local report parsing and compatibility assessment.
 - Read-only localhost Bridge API scaffold (v0.1.2) with IPv4/IPv6 loopback binding, explicit disconnected state, and restrictive response headers. It does not connect to a real PS4.
 - iPhone SwiftUI dashboard prototype and unsigned IPA workflow.
-- Non-destructive stability record template, strict validator, and Markdown report generator. Duplicate IDs and unreviewed pass/fail claims are rejected. No physical PS4 stability test is claimed.
+- Non-destructive stability record template, strict validator, and Markdown report generator. Executed records require exact console model code, method, observations, reviewer, and HTTPS evidence. Duplicate IDs and unsupported test types are rejected. No physical PS4 stability test is claimed.
 
 ## Build and test
 ~~~sh
