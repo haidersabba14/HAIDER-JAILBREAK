@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "research/evidence.json"
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-HTTPS_RE = re.compile(r"^https://[^\\s]+$")
+HTTPS_RE = re.compile(r"^https://\S+$")
 STATUSES = {"community-documented", "community-reported", "independently-verified", "rejected"}
 SOURCE_TYPES = {"third-party-project", "secondary-report", "community-reference", "official-upstream"}
 
