@@ -6,6 +6,9 @@ from tkinter import filedialog, messagebox
 from pathlib import Path
 
 from diagnostic_parser import parse_report
+from compatibility import assess_compatibility
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class HaiderDesktop(tk.Tk):
@@ -42,6 +45,8 @@ class HaiderDesktop(tk.Tk):
         self.status = tk.Label(panel, text="No report loaded", bg=self.PANEL,
                                fg=self.MUTED, font=("Segoe UI", 10))
         self.status.pack(anchor="w", pady=(22, 12))
+        self.sources = tk.Label(panel, text="", bg=self.PANEL, fg=self.MUTED, justify="left", wraplength=650)
+        self.sources.pack(anchor="w", pady=(8, 0))
         self.model = self.value_row(panel, "CONSOLE MODEL")
         self.firmware = self.value_row(panel, "FIRMWARE")
         self.note = tk.Label(panel, text="Compatibility: UNKNOWN — a parsed report does not prove jailbreak support.",
@@ -78,6 +83,17 @@ class HaiderDesktop(tk.Tk):
         self.model.configure(text=data.get("model", "NOT PROVIDED"))
         self.firmware.configure(text=data.get("firmware", "NOT PROVIDED"))
         self.status.configure(text=f"Loaded: {Path(selected).name}", fg="#64d99b")
+        if data.get("model") and data.get("firmware"):
+            try:
+                result = assess_compatibility(data["model"], data["firmware"],
+                    ROOT / "data/firmware/catalogue.json", ROOT / "research/evidence.json")
+                self.note.configure(text=f"التوافق: {result['status']} — {result['message']}")
+                self.sources.configure(text="المصادر: " + (" | ".join(result["sources"]) if result["sources"] else "لا توجد"))
+            except (OSError, ValueError, KeyError) as exc:
+                self.note.configure(text=f"تعذر تقييم السجل: {exc}")
+        else:
+            self.note.configure(text="يلزم إدخال الموديل وإصدار Firmware معاً لتقييم سجل البحث.")
+            self.sources.configure(text="")
 
 
 if __name__ == "__main__":
