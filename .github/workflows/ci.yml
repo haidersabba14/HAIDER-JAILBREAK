@@ -29,3 +29,11 @@ jobs:
         run: python3 scripts/validate_firmware_catalogue.py
       - name: Run catalogue policy tests
         run: python3 -m unittest discover -s tests -p 'firmware_catalogue_test.py' -v
+
+  desktop-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run Desktop Edition parser tests
+        run: python3 -m unittest discover -s tests -p 'desktop_test.py' -v
