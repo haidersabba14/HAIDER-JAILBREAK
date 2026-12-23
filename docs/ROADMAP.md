@@ -23,12 +23,14 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [ ] Resolve contradictory public test-status statements using attributable primary evidence.
 - [ ] Record exact console model and firmware test evidence; do not mark catalogue entries confirmed without reproducible evidence.
 - [ ] Complete static source and license review before considering any third-party reference or reuse.
+- [x] Add strict evidence-register validation for URLs, dates, confidence, lineage, and HAIDER validation flags.
+- [x] Add negative tests for malformed evidence records and invalid lineage labels.
 
 ## Phase 3 — Independent HAIDER components
 - [x] Build the non-invasive C++17 core and host-side validation tests.
 - [x] Build the evidence-aware firmware compatibility resolver.
 - [ ] Specify original HAIDER module boundaries and interfaces in detail.
-- [ ] Add provenance-aware research records with source lineage and confidence levels.
+- [x] Add provenance-aware research records with explicit confidence and source-lineage labels (unresolved relationships remain marked unknown).
 - [ ] Add reproducible test-report ingestion and validation.
 - [ ] Develop original components only where technically justified and supported by reproducible evidence.
 
