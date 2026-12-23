@@ -13,3 +13,13 @@ console model code, a documented test method, at least one observation, an HTTPS
 evidence link, and a reviewer name. A `not-run` template may leave those fields
 empty. The validator checks record completeness and consistency, not the truth
 of the observation. Physical stability testing has not been performed by HAIDER.
+
+## Importing a record
+
+Use the importer to add a user-supplied JSON report after validation:
+
+```sh
+python3 scripts/ingest_stability_record.py path/to/passive-record.json
+```
+
+The importer checks the same schema as CI, rejects duplicate IDs and invalid existing records, and writes only into this directory. It never connects to a console.
