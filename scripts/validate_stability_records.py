@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Validate non-destructive test-record structure; does not run console tests."""
+"""Validate passive, non-destructive device observation records only."""
 import datetime as dt
 import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD_DIR = ROOT / "data/stability"
@@ -13,6 +14,10 @@ FW_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)+$")
 MODELS = {"PS4 Fat", "PS4 Slim", "PS4 Pro"}
 TEST_TYPES = {"passive-status", "reboot-observation", "dashboard-render"}
 RESULTS = {"not-run", "pass", "fail", "inconclusive"}
+FIELDS = {
+    "schema_version", "test_id", "date_utc", "console_model", "firmware",
+    "test_type", "environment", "observations", "result", "reviewer", "evidence_links",
+}
 
 
 def fail(message):
@@ -20,41 +25,59 @@ def fail(message):
     return 1
 
 
+def valid_https_url(value):
+    if not isinstance(value, str) or not value:
+        return False
+    try:
+        parsed = urlsplit(value)
+        return parsed.scheme == "https" and bool(parsed.netloc) and not any(c.isspace() for c in value)
+    except ValueError:
+        return False
+
+
 def validate(record, filename):
-    required = {"schema_version", "test_id", "date_utc", "console_model", "firmware",
-                "test_type", "environment", "observations", "result", "reviewer", "evidence_links"}
-    if not isinstance(record, dict) or set(record) != required:
+    if not isinstance(record, dict) or set(record) != FIELDS:
         return f"{filename}: invalid root fields"
-    if record["schema_version"] != 1:
-        return f"{filename}: schema_version must be 1"
+    if type(record["schema_version"]) is not int or record["schema_version"] != 1:
+        return f"{filename}: schema_version must be integer 1"
     if not isinstance(record["test_id"], str) or not ID_RE.fullmatch(record["test_id"]):
         return f"{filename}: invalid test_id"
+    if not isinstance(record["date_utc"], str):
+        return f"{filename}: date_utc must be YYYY-MM-DD"
     try:
         dt.date.fromisoformat(record["date_utc"])
-    except (TypeError, ValueError):
+    except ValueError:
         return f"{filename}: date_utc must be YYYY-MM-DD"
-    if record["console_model"] not in MODELS:
+    if not isinstance(record["console_model"], str) or record["console_model"] not in MODELS:
         return f"{filename}: unsupported console_model"
     if not isinstance(record["firmware"], str) or not FW_RE.fullmatch(record["firmware"]):
         return f"{filename}: invalid firmware"
-    if record["test_type"] not in TEST_TYPES or record["result"] not in RESULTS:
-        return f"{filename}: unsupported test_type or result"
+    if not isinstance(record["test_type"], str) or record["test_type"] not in TEST_TYPES:
+        return f"{filename}: unsupported test_type"
+    if not isinstance(record["result"], str) or record["result"] not in RESULTS:
+        return f"{filename}: unsupported result"
+
     env = record["environment"]
     if not isinstance(env, dict) or set(env) != {"network", "power_state", "notes"}:
         return f"{filename}: invalid environment"
-    if env["network"] not in {"offline", "local-network"} or env["power_state"] not in {"stable", "unstable", "unknown"}:
-        return f"{filename}: invalid environment values"
+    if not isinstance(env["network"], str) or env["network"] not in {"offline", "local-network"}:
+        return f"{filename}: invalid network value"
+    if not isinstance(env["power_state"], str) or env["power_state"] not in {"stable", "unstable", "unknown"}:
+        return f"{filename}: invalid power_state value"
     if not isinstance(env["notes"], str) or len(env["notes"]) > 1000:
         return f"{filename}: environment notes must be text up to 1000 chars"
-    if not isinstance(record["observations"], list) or any(not isinstance(x, str) or not x.strip() for x in record["observations"]):
-        return f"{filename}: observations must be an array of non-empty strings"
-    if not isinstance(record["reviewer"], str):
-        return f"{filename}: reviewer must be text"
+    observations = record["observations"]
+    if not isinstance(observations, list) or any(not isinstance(x, str) or not x.strip() or len(x) > 2000 for x in observations):
+        return f"{filename}: observations must be non-empty strings up to 2000 chars"
+    if not isinstance(record["reviewer"], str) or len(record["reviewer"]) > 200:
+        return f"{filename}: reviewer must be text up to 200 chars"
     links = record["evidence_links"]
-    if not isinstance(links, list) or any(not isinstance(x, str) or not x.startswith("https://") for x in links):
-        return f"{filename}: evidence_links must contain HTTPS URLs only"
-    if record["result"] == "pass" and (not links or not record["reviewer"].strip()):
-        return f"{filename}: pass requires evidence_links and reviewer"
+    if not isinstance(links, list) or any(not valid_https_url(link) for link in links):
+        return f"{filename}: evidence_links must contain absolute HTTPS URLs only"
+    if len(set(links)) != len(links):
+        return f"{filename}: duplicate evidence links"
+    if record["result"] in {"pass", "fail"} and (not links or not record["reviewer"].strip()):
+        return f"{filename}: pass/fail requires evidence_links and reviewer"
     return None
 
 
@@ -63,6 +86,7 @@ def main():
         print("No stability records directory.")
         return 0
     files = sorted(path for path in RECORD_DIR.glob("*.json") if path.name != "record.template.json")
+    seen_ids = set()
     for path in files:
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
@@ -71,6 +95,9 @@ def main():
         error = validate(record, path.name)
         if error:
             return fail(error)
+        if record["test_id"] in seen_ids:
+            return fail(f"{path.name}: duplicate test_id {record['test_id']}")
+        seen_ids.add(record["test_id"])
     print(f"Stability record structure valid: {len(files)} record(s).")
     return 0
 
