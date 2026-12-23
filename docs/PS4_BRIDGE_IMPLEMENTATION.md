@@ -1,12 +1,15 @@
-# HAIDER PS4 Bridge — implementation v0.1.0
+# HAIDER PS4 Bridge — implementation v0.1.1
 
 ## Implemented
 
 A Python standard-library HTTP service is available at `bridge/haider_bridge.py`.
 
 - Binds to `127.0.0.1:8787` by default.
+- Accepts only `localhost` or literal loopback IP addresses (`127.0.0.1`, `::1`, etc.).
+- Rejects LAN and public bind addresses, including `0.0.0.0`, until authentication is implemented.
 - `GET /health` reports whether the local service is alive.
 - `GET /api/v1/status` returns a structured, read-only status document.
+- Responses include `no-store`, `nosniff`, frame-denial, and no-referrer headers.
 - Unknown paths return 404.
 - POST, PUT, and DELETE return 405.
 - No device discovery, port scanning, console probing, exploit execution, or system modification occurs.
@@ -22,7 +25,7 @@ Then open:
 - `http://127.0.0.1:8787/health`
 - `http://127.0.0.1:8787/api/v1/status`
 
-The service defaults to localhost. Do not expose it to a LAN or the public internet without adding authentication, authorization, and transport protections first.
+A LAN mode is intentionally unavailable. Do not expose the service to a LAN or the public internet until authentication, authorization, and transport protections are designed and reviewed.
 
 ## Current limitations
 
