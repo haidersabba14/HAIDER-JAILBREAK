@@ -32,15 +32,56 @@ class FirmwareCatalogueTests(unittest.TestCase):
         self.write([])
         self.assertEqual(validator.main(), 0)
 
-    def test_confirmed_record_with_provenance_is_valid(self):
+    def test_community_report_with_source_is_valid(self):
         self.write([{
             "model": "PS4 Fat",
-            "firmware": "11.00",
-            "evidence": "confirmed",
+            "firmware": "13.52",
+            "evidence": "community-reported",
             "source_url": "https://example.org/evidence",
-            "verified_on": "2026-12-23",
+            "verified_on": "",
         }])
         self.assertEqual(validator.main(), 0)
+
+    def test_independent_test_requires_attributable_record(self):
+        self.write([{
+            "model": "PS4 Fat", "firmware": "13.52",
+            "evidence": "independently-tested",
+            "source_url": "https://example.org/test",
+            "verified_on": "2026-12-23",
+            "test_id": "test-1352", "console_model_code": "CUH-XXXX",
+            "test_method": "documented passive observation",
+            "result_summary": "Observed status recorded",
+            "reviewer": "Independent reviewer",
+        }])
+        self.assertEqual(validator.main(), 0)
+
+    def test_independent_test_missing_reviewer_is_rejected(self):
+        self.write([{
+            "model": "PS4 Fat", "firmware": "13.52",
+            "evidence": "independently-tested",
+            "source_url": "https://example.org/test",
+            "verified_on": "2026-12-23",
+            "test_id": "test-1352", "console_model_code": "CUH-XXXX",
+            "test_method": "documented passive observation",
+            "result_summary": "Observed status recorded",
+            "reviewer": "",
+        }])
+        self.assertEqual(validator.main(), 1)
+
+    def test_unknown_evidence_rejects_non_string_model(self):
+        self.write([{
+            "model": [], "firmware": "13.52", "evidence": "unknown",
+            "source_url": "", "verified_on": "",
+        }])
+        self.assertEqual(validator.main(), 1)
+
+    def test_removed_confirmed_label_is_rejected(self):
+        self.write([{
+            "model": "PS4 Fat", "firmware": "11.00",
+            "evidence": "confirmed", "source_url": "https://example.org",
+            "verified_on": "2026-12-23",
+        }])
+        self.assertEqual(validator.main(), 1)
 
     def test_duplicate_pair_is_rejected(self):
         item = {
