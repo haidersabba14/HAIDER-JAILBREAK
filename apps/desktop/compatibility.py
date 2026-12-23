@@ -23,7 +23,7 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
         return tuple(int(part) for part in value.split("."))
     def claim_covers(claim, requested):
         # Match an explicitly documented dotted-version range.
-        ranges = re.findall(r"([0-9]+(?:\\.[0-9]+)*)\\s+(?:through|to|-)\\s+([0-9]+(?:\\.[0-9]+)*)", claim, flags=re.IGNORECASE)
+        ranges = re.findall(r"([0-9]+(?:\.[0-9]+)*)\s+(?:through|to|-)\\s+([0-9]+(?:\\.[0-9]+)*)", claim, flags=re.IGNORECASE)
         if requested in claim:
             return True
         try:
