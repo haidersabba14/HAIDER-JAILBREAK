@@ -4,23 +4,46 @@ SwiftUI companion app prototype for iOS 16+.
 
 ## Current implementation
 - Dark black/blue dashboard.
-- Manual PS4 local IP entry.
-- Read-only connection check against `http://PS4-IP:8787/api/v1/status`.
-- Displays model and firmware only when returned by a compatible bridge.
-- Clearly marks GoldHEN status as unavailable until a trusted bridge supplies it.
+- Manual Bridge host entry.
+- Read-only request to `GET /api/v1/status`.
+- Parses the Bridge service state separately from the console connection state.
+- Displays model and firmware only when a connected Bridge explicitly returns a device object.
+- Keeps GoldHEN status unknown unless a trusted, documented source is available.
+- Shows an explicit warning that the current Bridge build is loopback-only and cannot be reached from another device over Wi-Fi.
 
-## Bridge response contract
+## Important network limitation
+
+The current Bridge implementation binds to localhost only for security. An iPhone cannot connect to a localhost service running on a separate PS4 or computer. Do not change the Bridge bind address to `0.0.0.0` as a workaround. A future LAN-capable version requires an authenticated pairing design, authorization, request protections, and security review first.
+
+Also, the current Bridge is a local API scaffold and does not run on or communicate with a PS4. The iPhone dashboard is therefore a UI/API prototype, not a working console manager.
+
+## Status response contract
+
+The current Bridge returns a status document similar to:
+
 ```json
 {
-  "model": "PS4 Fat",
-  "firmware": "11.00"
+  "bridge": "HAIDER PS4 Bridge",
+  "version": "0.1.1",
+  "state": "ready",
+  "connection_state": "not_connected",
+  "device": null,
+  "capabilities": {
+    "health": true,
+    "read_only_status": true,
+    "file_transfer": false,
+    "tool_management": false,
+    "exploit_execution": false
+  }
 }
 ```
 
-The bridge is not implemented yet. Until it exists and is installed on a console, connection, file transfer, jailbreak monitoring, and tool management are not functional. The app does not exploit the console or change system settings.
+The app must not interpret a successful HTTP response as proof that the PS4 is connected.
 
 ## Build
+
 Install XcodeGen, then run:
+
 ```sh
 cd apps/iphone
 xcodegen generate
