@@ -62,7 +62,7 @@ def main():
     if not RECORD_DIR.exists():
         print("No stability records directory.")
         return 0
-    files = sorted(RECORD_DIR.glob("*.json"))
+    files = sorted(path for path in RECORD_DIR.glob("*.json") if path.name != "record.template.json")
     for path in files:
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
