@@ -103,7 +103,6 @@ struct DashboardView: View {
             statusRow("إصدار Bridge", bridgeVersion)
             statusRow("الموديل", model)
             statusRow("Firmware", firmware)
-            statusRow("GoldHEN", "غير متاح بدون مصدر موثوق")
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
