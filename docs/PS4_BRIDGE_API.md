@@ -1,6 +1,8 @@
 # PS4 Bridge API Contract (Draft)
 
-The iPhone app is designed to consume a future authenticated Bridge service. The currently implemented Bridge is a localhost-only scaffold and is not installed on or connected to a PS4.
+The iPhone app is designed to consume a future authenticated Bridge service.
+The currently implemented Bridge is a localhost-only scaffold and is not
+installed on or connected to a PS4.
 
 ## Status
 
@@ -14,8 +16,8 @@ Current response shape:
 ```json
 {
   "bridge": "HAIDER PS4 Bridge",
-  "version": "0.1.1",
-  "state": "ready",
+  "version": "0.1.2",
+  "state": "service_ready",
   "connection_state": "not_connected",
   "device": null,
   "capabilities": {
@@ -29,7 +31,8 @@ Current response shape:
 }
 ```
 
-The app must distinguish Bridge reachability from console connectivity. A successful HTTP response does not mean a PS4 is connected.
+The app must distinguish Bridge reachability from console connectivity. A
+successful HTTP response does not mean a PS4 is connected.
 
 ## Current network boundary
 
@@ -48,7 +51,6 @@ The app must distinguish Bridge reachability from console connectivity. A succes
 - Revocation and reset controls.
 - Strict input validation and allowlisted operations.
 - Read-only status endpoints by default.
-- No GoldHEN-active claim without a documented, reliable verification source.
 - No logging of credentials, pairing secrets, or console secrets.
 
 ## Planned endpoints (not implemented)
@@ -58,4 +60,5 @@ The app must distinguish Bridge reachability from console connectivity. A succes
 - Authenticated file transfer only after a reviewed allowlist and path-traversal protections.
 - Authenticated tool actions only for explicitly registered and allowlisted tools.
 
-File transfer, tool management, and exploit execution are currently disabled. No PS4-side endpoint is implemented.
+File transfer, tool management, and exploit execution are currently disabled.
+No PS4-side endpoint is implemented.
