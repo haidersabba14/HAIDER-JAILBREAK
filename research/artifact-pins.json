@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-23",
+  "repository": "https://github.com/eddieygaming/ps4aio",
+  "branch": "main",
+  "commit": "caf8efbeb078a54dbe1c93b48bccf93569ef9a09",
+  "license": null,
+  "license_decision": "no reuse or redistribution without explicit permission or a valid license",
+  "hash_algorithm": "git-blob-sha1",
+  "hash_warning": "These are Git object identifiers, not SHA-256 checksums of downloaded file bytes. No binary downloads or SHA-256 calculations were performed.",
+  "artifacts": [
+    {"path":"relapse/HEN/jb.js","size_bytes":100827,"git_blob_sha1":"f2b501d8eca17fdba15f8205d2e257b969778df7"},
+    {"path":"relapse/HEN/core.js","size_bytes":40946,"git_blob_sha1":"e606e5462e2d64cca48dbbc68b1055c18429c339"},
+    {"path":"relapse/HEN/patches/1352.bin","size_bytes":632,"git_blob_sha1":"cb07a2b2340e054f1b823245ccf74cfe47d36839"},
+    {"path":"relapse/HEN/payload2.bin","size_bytes":311744,"git_blob_sha1":"48eb1305151a9a40fe1a9182a1e71eeb52791e79"},
+    {"path":"relapse/goldhen/goldhen.bin","size_bytes":293120,"git_blob_sha1":"b9c254cb5171f82d8824794c184b968e5c604b24"},
+    {"path":"relapse/goldhen/ps4_offsets.js","size_bytes":17022,"git_blob_sha1":"f6f1edea8e2c39e557bb79932c54b143e8b12d0e"},
+    {"path":"relapse/version-selector.html","size_bytes":21653,"git_blob_sha1":"24130b098c8a102197edd08f400da1bf8f420145"}
+  ],
+  "goldhen_upstream": {
+    "repository": "https://github.com/GoldHEN/GoldHEN",
+    "license": null,
+    "source_visibility": "private",
+    "official_release_checked": "2.4b18",
+    "release_date": "2024-10-28",
+    "official_supported_firmware_max_listed": "11.00",
+    "13_52_official_support_verified": false
+  },
+  "haider_decision": "document-and-pin-only; do-not-import-or-execute"
+}
