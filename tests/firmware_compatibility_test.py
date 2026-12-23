@@ -39,6 +39,25 @@ class FirmwareCompatibilityTests(unittest.TestCase):
         result = assess_compatibility("PS4 Pro", "13.50", self.cat, self.ev)
         self.assertEqual(result["status"], "community-research-only")
 
+
+    def test_exact_version_does_not_match_numeric_substring(self):
+        self.ev.write_text(json.dumps({"claims": [{
+            "id": "substring", "claim": "Research reports firmware 13.52",
+            "source_url": "https://example.org/research"
+        }]}))
+        result = assess_compatibility("PS4 Pro", "3.52", self.cat, self.ev)
+        self.assertEqual(result["status"], "no-record")
+
+    def test_version_ranges_compare_numeric_components(self):
+        self.ev.write_text(json.dumps({"claims": [{
+            "id": "range", "claim": "Research covers 13.2 through 13.10",
+            "source_url": "https://example.org/research"
+        }]}))
+        inside = assess_compatibility("PS4 Pro", "13.9", self.cat, self.ev)
+        outside = assess_compatibility("PS4 Pro", "13.11", self.cat, self.ev)
+        self.assertEqual(inside["status"], "community-research-only")
+        self.assertEqual(outside["status"], "no-record")
+
     def test_unknown_firmware(self):
         self.assertEqual(
             assess_compatibility("PS4 Pro", "99.99", self.cat, self.ev)["status"],
