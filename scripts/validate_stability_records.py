@@ -15,8 +15,9 @@ MODELS = {"PS4 Fat", "PS4 Slim", "PS4 Pro"}
 TEST_TYPES = {"passive-status", "reboot-observation", "dashboard-render"}
 RESULTS = {"not-run", "pass", "fail", "inconclusive"}
 FIELDS = {
-    "schema_version", "test_id", "date_utc", "console_model", "firmware",
-    "test_type", "environment", "observations", "result", "reviewer", "evidence_links",
+    "schema_version", "test_id", "date_utc", "console_model", "console_model_code",
+    "firmware", "test_type", "test_method", "environment", "observations",
+    "result", "reviewer", "evidence_links",
 }
 
 
@@ -56,6 +57,17 @@ def validate(record, filename):
         return f"{filename}: unsupported test_type"
     if not isinstance(record["result"], str) or record["result"] not in RESULTS:
         return f"{filename}: unsupported result"
+    model_code = record["console_model_code"]
+    method = record["test_method"]
+    if not isinstance(model_code, str) or len(model_code) > 64:
+        return f"{filename}: console_model_code must be text up to 64 chars"
+    if not isinstance(method, str) or len(method) > 500:
+        return f"{filename}: test_method must be text up to 500 chars"
+    if record["result"] != "not-run":
+        if not model_code.strip():
+            return f"{filename}: executed tests require console_model_code"
+        if not method.strip():
+            return f"{filename}: executed tests require test_method"
 
     env = record["environment"]
     if not isinstance(env, dict) or set(env) != {"network", "power_state", "notes"}:
@@ -76,8 +88,11 @@ def validate(record, filename):
         return f"{filename}: evidence_links must contain absolute HTTPS URLs only"
     if len(set(links)) != len(links):
         return f"{filename}: duplicate evidence links"
-    if record["result"] in {"pass", "fail"} and (not links or not record["reviewer"].strip()):
-        return f"{filename}: pass/fail requires evidence_links and reviewer"
+    if record["result"] != "not-run":
+        if not observations:
+            return f"{filename}: executed tests require at least one observation"
+        if not links or not record["reviewer"].strip():
+            return f"{filename}: executed tests require evidence_links and reviewer"
     return None
 
 
