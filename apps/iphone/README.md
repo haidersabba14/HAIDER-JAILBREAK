@@ -8,7 +8,7 @@ SwiftUI companion app prototype for iOS 16+.
 - Read-only request to `GET /api/v1/status`.
 - Parses the Bridge service state separately from the console connection state.
 - Displays model and firmware only when a connected Bridge explicitly returns a device object.
-- Keeps GoldHEN status unknown unless a trusted, documented source is available.
+- Keeps unknown device fields explicit; no GoldHEN integration or status is part of this project.
 - Shows an explicit warning that the current Bridge build is loopback-only and cannot be reached from another device over Wi-Fi.
 
 ## Important network limitation
@@ -24,8 +24,8 @@ The current Bridge returns a status document similar to:
 ```json
 {
   "bridge": "HAIDER PS4 Bridge",
-  "version": "0.1.1",
-  "state": "ready",
+  "version": "0.1.2",
+  "state": "service_ready",
   "connection_state": "not_connected",
   "device": null,
   "capabilities": {
@@ -38,7 +38,7 @@ The current Bridge returns a status document similar to:
 }
 ```
 
-The app must not interpret a successful HTTP response as proof that the PS4 is connected.
+The app must not interpret a successful HTTP response as proof that the PS4 is connected. GoldHEN and third-party HEN integrations are outside the HAIDER project's scope.
 
 ## Build
 
