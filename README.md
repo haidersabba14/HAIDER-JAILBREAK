@@ -11,7 +11,7 @@ Independent PS4 security-research and homebrew tooling project, built from zero.
 - Firmware research JSON Schema and an empty catalogue.
 - Static Arabic RTL browser dashboard in `apps/ps4-web/`.
 - Passive device-information data contract.
-- Strict parser for the documented user-supplied diagnostic text format, with negative and positive tests. No automatic console probing.\n- Read-only Firmware Engine for exact model/firmware catalogue lookups, with explicit unverified/not-listed states and unit tests.
+- Strict parser for the documented user-supplied diagnostic text format, with negative and positive tests. No automatic console probing.\n- Read-only Firmware Engine for exact model/firmware catalogue lookups, with explicit unverified/not-listed states and unit tests.\n- Firmware catalogue JSON structure/policy validator and automated CI tests.
 
 ## Build and test
 ```sh
