@@ -40,7 +40,7 @@ jobs:
       - name: Install packager
         run: python -m pip install --upgrade pip pyinstaller
       - name: Build standalone desktop app
-        run: pyinstaller --noconfirm --clean --onefile --windowed --name HAIDER-JAILBREAK apps/desktop/haider_desktop.py
+        run: pyinstaller --noconfirm --clean apps/desktop/HAIDER-JAILBREAK.spec
       - name: Verify packaged executable exists
         shell: bash
         run: test -f "${{ matrix.executable }}"
