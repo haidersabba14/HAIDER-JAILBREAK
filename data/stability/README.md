@@ -8,6 +8,8 @@ Allowed test types are passive observations only: `passive-status`,
 `reboot-observation`, and `dashboard-render`. This record format does not
 test or prove jailbreak, kernel exploit, payload, or GoldHEN activation.
 
-A `pass` result requires at least one HTTPS evidence link and a reviewer name.
-The validator checks record completeness and consistency, not the truth of the
-observation. Physical stability testing has not been performed by HAIDER.
+Any executed result (`pass`, `fail`, or `inconclusive`) requires the exact
+console model code, a documented test method, at least one observation, an HTTPS
+evidence link, and a reviewer name. A `not-run` template may leave those fields
+empty. The validator checks record completeness and consistency, not the truth
+of the observation. Physical stability testing has not been performed by HAIDER.
