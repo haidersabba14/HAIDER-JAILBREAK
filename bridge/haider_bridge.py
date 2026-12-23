@@ -3,11 +3,22 @@
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
-BRIDGE_VERSION = "0.1.0"
+BRIDGE_VERSION = "0.1.1"
+
+
+def is_loopback_host(host: str) -> bool:
+    """Accept localhost or a literal loopback IP; reject LAN/public binds."""
+    if host.lower() == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
 
 
 def status_payload() -> dict[str, Any]:
@@ -38,6 +49,9 @@ class BridgeHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
         self.end_headers()
         self.wfile.write(body)
 
@@ -65,9 +79,11 @@ class BridgeHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the local read-only HAIDER PS4 Bridge API")
-    parser.add_argument("--host", default="127.0.0.1", help="Bind address (default: localhost only)")
+    parser.add_argument("--host", default="127.0.0.1", help="Loopback bind only (127.0.0.1 or ::1)")
     parser.add_argument("--port", type=int, default=8787)
     args = parser.parse_args()
+    if not is_loopback_host(args.host):
+        parser.error("--host must be localhost or a loopback IP; network access is disabled until authentication is implemented")
     if not 1 <= args.port <= 65535:
         parser.error("--port must be between 1 and 65535")
     server = ThreadingHTTPServer((args.host, args.port), BridgeHandler)
