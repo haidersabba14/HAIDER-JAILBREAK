@@ -33,7 +33,9 @@ class ResearchEvidenceTests(unittest.TestCase):
                 "status": "community-documented",
                 "source_url": "https://example.org/source",
                 "source_type": "community-reference",
-                "review_note": "Not independently validated."
+                "review_note": "Not independently validated.",
+                "confidence": "low",
+                "lineage_status": "not-established"
             }],
             "haider_validation": {
                 "original_exploit_implemented": False,
@@ -69,6 +71,11 @@ class ResearchEvidenceTests(unittest.TestCase):
     def test_malformed_status_type_rejected_without_crashing(self):
         data = self.valid_data()
         data["claims"][0]["status"] = []
+        self.assertEqual(self.run_data(data), 1)
+
+    def test_unknown_lineage_status_rejected(self):
+        data = self.valid_data()
+        data["claims"][0]["lineage_status"] = "probably-independent"
         self.assertEqual(self.run_data(data), 1)
 
     def test_invalid_review_date_rejected(self):
