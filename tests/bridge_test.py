@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import pathlib
+import socket
 import threading
 import unittest
 from http.server import ThreadingHTTPServer
@@ -56,6 +57,9 @@ class BridgeApiTests(unittest.TestCase):
         for host in ("0.0.0.0", "192.168.1.10", "8.8.8.8", "example.com"):
             with self.subTest(host=host):
                 self.assertFalse(bridge.is_loopback_host(host))
+
+    def test_ipv6_server_class_matches_supported_loopback(self):
+        self.assertEqual(bridge.IPv6ThreadingHTTPServer.address_family, socket.AF_INET6)
 
     def test_unknown_route_is_404(self):
         with self.assertRaises(HTTPError) as caught:
