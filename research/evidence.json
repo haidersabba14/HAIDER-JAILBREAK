@@ -1,31 +1,47 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-12-23",
-  "scope": "PS4 firmware 13.52 public-scene research; not a HAIDER compatibility assertion",
+  "scope": "Public-source research claims for PS4 firmware 13.02–13.52. This register is not a HAIDER compatibility assertion and contains no exploit code or binaries.",
   "claims": [
     {
-      "id": "ps4-1352-slopkit-relapse",
-      "claim": "A public third-party host project documents a Slopkit Relapse flow for PS4 firmware 13.02 through 13.52.",
+      "id": "ps4devwiki-slopkit",
+      "claim": "PS4 Developer Wiki lists a Slopkit PS4 port for firmware 13.02–13.52 and states the issue is not patched as of 13.52; its Tested field is contradictory because it also says >=13.02 is untested.",
       "status": "community-documented",
-      "source_url": "https://github.com/eddieygaming/ps4aio",
-      "source_type": "third-party-project",
-      "review_note": "Repository documentation only; HAIDER has not independently validated the flow on hardware."
+      "source_url": "https://www.psdevwiki.com/ps4/Vulnerabilities",
+      "source_type": "community-reference",
+      "review_note": "Useful research index, but contradictory test wording prevents treating this page alone as independent 13.52 validation."
     },
     {
-      "id": "ps4-1352-goldhen-b18-11",
-      "claim": "A third-party host project and secondary reporting identify GoldHEN 2.4b18.11 for firmware 13.52.",
+      "id": "ps4devwiki-relapse",
+      "claim": "PS4 Developer Wiki lists a Relapse kernel research implementation chained with Slopkit for PS4 13.02–13.52.",
+      "status": "community-documented",
+      "source_url": "https://www.psdevwiki.com/ps4/Vulnerabilities",
+      "source_type": "community-reference",
+      "review_note": "The page records a public implementation and contributor attribution. The displayed date differs between credits and implementation history; verify against upstream commit history."
+    },
+    {
+      "id": "ps4jb-host-claims",
+      "claim": "X-F1REBALL-X/ps4jb README claims Slopkit Relapse coverage through 13.52 and labels 13.02, 13.04, 13.50, and 13.52 as proven/working.",
       "status": "community-reported",
-      "source_url": "https://www.biteyourconsole.net/2026/09/20/goldhen-2-4b18-11-arriva-su-ps4-con-supporto-per-firmware-13-52/",
-      "source_type": "secondary-report",
-      "review_note": "The official GoldHEN releases page reviewed separately does not list 13.52 in its displayed supported-firmware list for v2.4b18. Do not label this third-party 13.52 build as an official upstream release without matching upstream provenance."
+      "source_url": "https://github.com/X-F1REBALL-X/ps4jb",
+      "source_type": "third-party-project",
+      "review_note": "Maintainer claim only. The reviewed README excerpt does not provide attributable per-console logs or independent reproduction evidence."
     },
     {
-      "id": "ps4-1352-exploit-chart",
-      "claim": "The community-maintained exploit chart lists Slopkit and Relapse among the 13.52 research entries.",
+      "id": "webkitty-range",
+      "claim": "ArabPixel/WebKitty lists Slopkit plus Relapse for PS4 12.50–13.52.",
+      "status": "community-reported",
+      "source_url": "https://github.com/ArabPixel/WebKitty",
+      "source_type": "third-party-project",
+      "review_note": "Corroborates the community claim, but may share upstream code and contributors; not independent hardware validation."
+    },
+    {
+      "id": "consolemods-chart",
+      "claim": "ConsoleMods Exploit Chart lists Slopkit/WebKit and Relapse among the PS4 13.52 research entries.",
       "status": "community-documented",
       "source_url": "https://consolemods.org/wiki/PS4%3AExploit_Chart",
       "source_type": "community-reference",
-      "review_note": "Useful cross-reference, not a physical test report from HAIDER."
+      "review_note": "Secondary community-maintained reference; useful for cross-checking labels, not proof of HAIDER or device-level success."
     }
   ],
   "haider_validation": {
