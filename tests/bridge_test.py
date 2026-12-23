@@ -37,6 +37,7 @@ class BridgeApiTests(unittest.TestCase):
     def test_status_is_explicitly_disconnected_and_read_only(self):
         with urlopen(self.base + "/api/v1/status") as response:
             data = json.load(response)
+        self.assertEqual(data["state"], "service_ready")
         self.assertEqual(data["connection_state"], "not_connected")
         self.assertIsNone(data["device"])
         self.assertTrue(data["capabilities"]["read_only_status"])
@@ -49,6 +50,8 @@ class BridgeApiTests(unittest.TestCase):
             self.assertEqual(response.headers["X-Frame-Options"], "DENY")
             self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
             self.assertEqual(response.headers["Cache-Control"], "no-store")
+            self.assertEqual(response.headers["Content-Security-Policy"], "default-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+            self.assertEqual(response.headers["Cross-Origin-Resource-Policy"], "same-origin")
 
     def test_loopback_bind_policy(self):
         for host in ("localhost", "127.0.0.1", "127.0.0.2", "::1"):
