@@ -23,13 +23,17 @@ HAIDER JAILBREAK is an independent PS4 research and development project built fr
 | Device Bridge | Future authenticated, read-only status transport | Localhost scaffold only |
 
 ## Evidence levels
-- unreviewed: source captured but not assessed.
-- community_claim: maintainer or community compatibility claim.
-- source_correlated: multiple references agree, but may share upstream lineage.
-- independently_tested: attributable test record with exact hardware and firmware.
-- reproduced: independent repeat test confirms the reported result.
+The research ledger uses explicit confidence and lineage labels:
+- `low`: a public claim exists, but primary test artifacts or independent reproduction are absent.
+- `medium`: source details are reviewed and independently attributable, but physical-device validation is incomplete.
+- `high`: primary, attributable evidence has been independently reviewed and reproduced within a clearly stated hardware/firmware scope.
 
-A source count alone does not raise confidence when several pages repeat the same upstream claim.
+Lineage is recorded separately:
+- `same-source-reference`: two claims are listed on the same underlying reference.
+- `not-established`: shared upstream lineage has not been ruled out.
+- `independent`: independent provenance has been demonstrated.
+
+A source count alone does not raise confidence when several pages repeat the same upstream claim. The firmware catalogue's `independently-tested` and `reproduced` states additionally require complete attributable test metadata.
 
 ## Current PS4 13.52 assessment
 Public sources associate PS4 13.02–13.52 with Slopkit and Relapse research. The reviewed public material does not yet provide a complete independent, attributable test record for each console model. HAIDER therefore records this as community-reported research, not verified HAIDER compatibility.
