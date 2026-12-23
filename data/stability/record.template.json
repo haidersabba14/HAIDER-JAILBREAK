@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "test_id": "replace-with-unique-id",
+  "date_utc": "YYYY-MM-DD",
+  "console_model": "PS4 Fat",
+  "firmware": "13.52",
+  "test_type": "passive-status",
+  "environment": {
+    "network": "offline",
+    "power_state": "stable",
+    "notes": ""
+  },
+  "observations": [],
+  "result": "not-run",
+  "reviewer": "",
+  "evidence_links": []
+}
