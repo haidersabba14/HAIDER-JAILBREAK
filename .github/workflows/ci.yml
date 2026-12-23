@@ -85,3 +85,10 @@ jobs:
         run: |
           mkdir -p build
           python3 scripts/stability_report.py --output build/stability-report.md
+      - name: Upload stability report
+        uses: actions/upload-artifact@v4
+        with:
+          name: haider-jailbreak-stability-report
+          path: build/stability-report.md
+          if-no-files-found: error
+          retention-days: 14
