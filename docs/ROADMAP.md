@@ -44,7 +44,7 @@
 ## Next milestones
 - [x] Add schema/policy validation tests and catalogue linting to CI.
 - [x] Add documented diagnostic-export parser with positive and negative fixtures.
-- [ ] Build and verify the PS4 Bridge separately before enabling network features in companion apps.
+- [x] Build the read-only Bridge scaffold and isolate its API tests in CI.\n- [x] Restrict Bridge binding to loopback and add security-header / bind-policy tests.\n- [x] Correct iPhone status parsing so Bridge reachability is not confused with PS4 connectivity.\n- [ ] Design and independently review authenticated LAN pairing before enabling Wi-Fi connectivity.
 - [ ] Establish release signing, checksums, and reproducible builds.
-- [ ] Verify companion app builds and signed release artifacts.
+- [ ] Verify companion app builds and signed release artifacts.\n- [ ] Implement a real, authorized PS4-side status integration; current Bridge does not connect to a console.
 - [ ] Perform physical-device validation and independent review before any jailbreak release claim.
