@@ -13,5 +13,7 @@
   "observations": [],
   "result": "not-run",
   "reviewer": "",
-  "evidence_links": []
+  "evidence_links": [],
+  "console_model_code": "",
+  "test_method": ""
 }
