@@ -14,7 +14,7 @@
 - [x] Define JSON Schema and validation contract.
 - [x] Add an intentionally empty catalogue; no unsupported compatibility claims.
 - [x] Add a read-only exact model/firmware lookup engine and synthetic unit tests.
-- [ ] Add sourced records only after evidence review and independent verification.
+- [ ] Add sourced records only after evidence review and independent verification.\n- [x] Document requested capability boundaries, current implementation state, and non-destructive validation gates.
 
 ## Day 4 — Read-only device information
 - [x] Define passive DeviceInfo data contract and unknown-state behavior.
@@ -36,7 +36,7 @@
 ## Exploit research — PS4 13.52
 - [x] Collect and document public community references for the reported Slopkit/Relapse flow and 13.52-specific HEN builds.
 - [x] Distinguish third-party research claims from HAIDER implementation and hardware validation.
-- [x] Review public repository metadata, license presence, release provenance, and Git object pins. No reuse authorized; SHA-256 of binary bytes remains unverified.
+- [x] Review public repository metadata, license presence, release provenance, and Git object pins. No reuse authorized; SHA-256 of binary bytes remains unverified.\n- [x] Record PS4JB candidate repository license/NOTICE and no-import decision; full static audit and byte-level artifact verification remain outstanding.
 - [ ] Record exact console model and firmware test evidence; do not mark catalogue entries confirmed without a reproducible test.
 - [ ] Define an independently reviewed, non-destructive validation plan for authorized hardware.
 - [ ] Develop original components only where technically justified and supported by reproducible evidence.
@@ -47,4 +47,4 @@
 - [x] Build the read-only Bridge scaffold and isolate its API tests in CI.\n- [x] Restrict Bridge binding to loopback and add security-header / bind-policy tests.\n- [x] Correct iPhone status parsing so Bridge reachability is not confused with PS4 connectivity.\n- [ ] Design and independently review authenticated LAN pairing before enabling Wi-Fi connectivity.
 - [ ] Establish release signing, checksums, and reproducible builds.
 - [ ] Verify companion app builds and signed release artifacts.\n- [ ] Implement a real, authorized PS4-side status integration; current Bridge does not connect to a console.
-- [ ] Perform physical-device validation and independent review before any jailbreak release claim.
+- [ ] Perform physical-device validation and independent review before any jailbreak release claim.\n- [ ] Implement automatic device/firmware detection only after a documented, authenticated, read-only PS4-side status interface exists.\n- [ ] Implement a passive GoldHEN provenance/version manager; activation/loading is not implemented.\n- [ ] Add a validated stability-test record format and host-side completeness checks; no physical stability tests have been performed.
