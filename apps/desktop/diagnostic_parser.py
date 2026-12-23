@@ -5,7 +5,7 @@ import re
 
 MAX_REPORT_BYTES = 4096
 ALLOWED_MODELS = {"PS4 Fat", "PS4 Slim", "PS4 Pro"}
-VERSION_RE = re.compile(r"^[0-9]+(?:\\.[0-9]+)*$")
+VERSION_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)*$")
 
 
 def parse_report(raw: str) -> dict[str, str]:
