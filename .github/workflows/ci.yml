@@ -82,4 +82,6 @@ jobs:
       - name: Run stability report tests
         run: python3 -m unittest discover -s tests -p 'stability_report_test.py' -v
       - name: Generate stability report
-        run: python3 scripts/stability_report.py --output build/stability-report.md
+        run: |
+          mkdir -p build
+          python3 scripts/stability_report.py --output build/stability-report.md
