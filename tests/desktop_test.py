@@ -11,7 +11,7 @@ SPEC.loader.exec_module(MODULE)
 class DesktopDiagnosticTests(unittest.TestCase):
     def test_parses_model_and_firmware(self):
         self.assertEqual(
-            MODULE.parse_report("# report\\nmodel=PS4 Fat\\nfirmware=11.00\\n"),
+            MODULE.parse_report("# report\nmodel=PS4 Fat\nfirmware=11.00\n"),
             {"model": "PS4 Fat", "firmware": "11.00"},
         )
 
@@ -20,7 +20,7 @@ class DesktopDiagnosticTests(unittest.TestCase):
 
     def test_rejects_duplicate(self):
         with self.assertRaises(ValueError):
-            MODULE.parse_report("model=PS4 Fat\\nmodel=PS4 Pro")
+            MODULE.parse_report("model=PS4 Fat\nmodel=PS4 Pro")
 
     def test_rejects_unknown_field(self):
         with self.assertRaises(ValueError):
