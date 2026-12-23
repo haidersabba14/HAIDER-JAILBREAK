@@ -18,7 +18,7 @@ Independent PS4 security-research and homebrew tooling project, built from zero.
 - Third-party provenance/license audit and Git object pins for the public PS4 AIO host and GoldHEN repositories in `research/THIRD_PARTY_AUDIT_2026-12-23.md` and `research/artifact-pins.json`. No third-party binaries are imported or executed.
 - Initial cross-platform Desktop Edition prototype in `apps/desktop/`, with local diagnostic-file loading and parser tests.
 - Local read-only PS4 Bridge API scaffold in `bridge/`, with health/status endpoints and automated HTTP tests; it does not connect to a real console yet.
-- Public PS4 13.52 exploit-scene research notes in `research/EXPLOIT_RESEARCH_13_52.md`. These notes document third-party claims and do not represent a HAIDER exploit implementation or hardware test.\n- Capability matrix and non-destructive validation gates in `docs/CAPABILITY_MATRIX_AND_VALIDATION.md`; exploit execution, kernel payload loading, and GoldHEN activation remain unimplemented.
+- Public PS4 13.52 exploit-scene research notes in `research/EXPLOIT_RESEARCH_13_52.md`. These notes document third-party claims and do not represent a HAIDER exploit implementation or hardware test.\n- Passive GoldHEN provenance registry in `data/goldhen/registry.json`, with policy validation and tests; it does not load or activate GoldHEN.\n- Non-destructive stability-test record template and validator in `data/stability/` and `scripts/validate_stability_records.py`; no physical console stability test is claimed.\n- Capability matrix and non-destructive validation gates in `docs/CAPABILITY_MATRIX_AND_VALIDATION.md`; exploit execution, kernel payload loading, and GoldHEN activation remain unimplemented.
 
 ## Build and test
 ```sh
@@ -28,7 +28,7 @@ ctest --test-dir build --output-on-failure
 python3 -m unittest discover -s tests -p 'desktop_test.py' -v
 python3 -m unittest discover -s tests -p 'bridge_test.py' -v
 python3 -m unittest discover -s tests -p 'research_evidence_test.py' -v
-python3 scripts/validate_research_evidence.py
+python3 scripts/validate_research_evidence.py\npython3 -m unittest discover -s tests -p 'goldhen_registry_test.py' -v\npython3 scripts/validate_goldhen_registry.py\npython3 -m unittest discover -s tests -p 'stability_records_test.py' -v\npython3 scripts/validate_stability_records.py
 ```
 
 ## Run local PS4 Bridge
@@ -58,4 +58,4 @@ python apps/desktop/haider_desktop.py
 3. **iPhone Edition:** SwiftUI dashboard prototype and unsigned IPA build workflow; console Bridge is not implemented. See [iPhone Edition](apps/iphone/README.md) and [Bridge API Contract](docs/PS4_BRIDGE_API.md).
 4. **Shared core and research data:** initial implementation is in place.
 
-The dashboard is not a jailbreak launcher. This repository currently has no exploit implementation. See [13.52 Exploit Research](research/EXPLOIT_RESEARCH_13_52.md), [Third-Party Audit](research/THIRD_PARTY_AUDIT_2026-12-23.md), [Artifact Pins](research/artifact-pins.json), [Evidence Register](research/evidence.json), [Firmware Engine](docs/FIRMWARE_ENGINE.md), [Diagnostic Export Format](docs/DIAGNOSTIC_EXPORT_FORMAT.md), [Architecture](docs/ARCHITECTURE.md), [Core Contracts](docs/CORE_CONTRACTS.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md), and [Capability Matrix / Validation Plan](docs/CAPABILITY_MATRIX_AND_VALIDATION.md).
+The dashboard is not a jailbreak launcher. This repository currently has no exploit implementation. See [13.52 Exploit Research](research/EXPLOIT_RESEARCH_13_52.md), [Third-Party Audit](research/THIRD_PARTY_AUDIT_2026-12-23.md), [Artifact Pins](research/artifact-pins.json), [Evidence Register](research/evidence.json), [Firmware Engine](docs/FIRMWARE_ENGINE.md), [Diagnostic Export Format](docs/DIAGNOSTIC_EXPORT_FORMAT.md), [Architecture](docs/ARCHITECTURE.md), [Core Contracts](docs/CORE_CONTRACTS.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md), and [Capability Matrix / Validation Plan](docs/CAPABILITY_MATRIX_AND_VALIDATION.md), [GoldHEN Registry](data/goldhen/registry.json), and [Stability Test Records](data/stability/README.md).
