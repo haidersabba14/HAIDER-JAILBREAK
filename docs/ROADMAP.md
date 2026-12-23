@@ -33,9 +33,18 @@
 - [ ] Package and verify native Windows, macOS, and Linux releases.
 - [ ] Add signed release artifacts and checksums.
 
+## Exploit research — PS4 13.52
+- [x] Collect and document public community references for the reported Slopkit/Relapse flow and 13.52-specific HEN builds.
+- [x] Distinguish third-party research claims from HAIDER implementation and hardware validation.
+- [ ] Review source repositories, licenses, release provenance, and artifact hashes before considering reuse.
+- [ ] Record exact console model and firmware test evidence; do not mark catalogue entries confirmed without a reproducible test.
+- [ ] Define an independently reviewed, non-destructive validation plan for authorized hardware.
+- [ ] Develop original components only where technically justified and supported by reproducible evidence.
+
 ## Next milestones
 - [x] Add schema/policy validation tests and catalogue linting to CI.
 - [x] Add documented diagnostic-export parser with positive and negative fixtures.
 - [ ] Build and verify the PS4 Bridge separately before enabling network features in companion apps.
 - [ ] Establish release signing, checksums, and reproducible builds.
-- [ ] Consider additional security research only with reproducible evidence, authorization, and a separate technical review.
+- [ ] Verify companion app builds and signed release artifacts.
+- [ ] Perform physical-device validation and independent review before any jailbreak release claim.
