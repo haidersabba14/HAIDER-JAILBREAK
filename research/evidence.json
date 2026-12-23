@@ -9,7 +9,9 @@
       "status": "community-documented",
       "source_url": "https://www.psdevwiki.com/ps4/Vulnerabilities",
       "source_type": "community-reference",
-      "review_note": "Useful research index, but contradictory test wording prevents treating this page alone as independent 13.52 validation."
+      "review_note": "Useful research index, but contradictory test wording prevents treating this page alone as independent 13.52 validation.",
+      "confidence": "low",
+      "lineage_status": "same-source-reference"
     },
     {
       "id": "ps4devwiki-relapse",
@@ -17,7 +19,9 @@
       "status": "community-documented",
       "source_url": "https://www.psdevwiki.com/ps4/Vulnerabilities",
       "source_type": "community-reference",
-      "review_note": "The page records a public implementation and contributor attribution. The displayed date differs between credits and implementation history; verify against upstream commit history."
+      "review_note": "The page records a public implementation and contributor attribution. The displayed date differs between credits and implementation history; verify against upstream commit history.",
+      "confidence": "low",
+      "lineage_status": "same-source-reference"
     },
     {
       "id": "ps4jb-host-claims",
@@ -25,7 +29,9 @@
       "status": "community-reported",
       "source_url": "https://github.com/X-F1REBALL-X/ps4jb",
       "source_type": "third-party-project",
-      "review_note": "Maintainer claim only. The reviewed README excerpt does not provide attributable per-console logs or independent reproduction evidence."
+      "review_note": "Maintainer claim only. The reviewed README excerpt does not provide attributable per-console logs or independent reproduction evidence.",
+      "confidence": "low",
+      "lineage_status": "not-established"
     },
     {
       "id": "webkitty-range",
@@ -33,7 +39,9 @@
       "status": "community-reported",
       "source_url": "https://github.com/ArabPixel/WebKitty",
       "source_type": "third-party-project",
-      "review_note": "Corroborates the community claim, but may share upstream code and contributors; not independent hardware validation."
+      "review_note": "Corroborates the community claim, but may share upstream code and contributors; not independent hardware validation.",
+      "confidence": "low",
+      "lineage_status": "not-established"
     },
     {
       "id": "consolemods-chart",
@@ -41,7 +49,9 @@
       "status": "community-documented",
       "source_url": "https://consolemods.org/wiki/PS4%3AExploit_Chart",
       "source_type": "community-reference",
-      "review_note": "Secondary community-maintained reference; useful for cross-checking labels, not proof of HAIDER or device-level success."
+      "review_note": "Secondary community-maintained reference; useful for cross-checking labels, not proof of HAIDER or device-level success.",
+      "confidence": "low",
+      "lineage_status": "not-established"
     }
   ],
   "haider_validation": {
