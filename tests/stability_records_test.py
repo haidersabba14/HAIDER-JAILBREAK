@@ -71,6 +71,7 @@ class StabilityRecordTests(unittest.TestCase):
         item["result"] = "pass"
         item["console_model_code"] = "CUH-7216B"
         item["test_method"] = "Read-only dashboard render"
+        item["observations"] = []
         item["reviewer"] = "Reviewer"
         item["evidence_links"] = ["https://example.org/test"]
         self.assertEqual(self.run_record(item), 1)
