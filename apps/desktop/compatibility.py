@@ -34,7 +34,7 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
     def validate_exact_record(record):
         state = record.get("evidence")
         allowed = {"unknown", "researching", "community-reported", "independently-tested", "reproduced"}
-        if state not in allowed:
+        if not isinstance(state, str) or state not in allowed:
             raise ValueError("Unsupported catalogue evidence state.")
         source = record.get("source_url")
         if state in {"community-reported", "independently-tested", "reproduced"}:
@@ -115,6 +115,7 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
     community = [
         claim for claim in evidence["claims"]
         if isinstance(claim, dict)
+        and isinstance(claim.get("status"), str)
         and claim.get("status") in {"community-documented", "community-reported"}
         and isinstance(claim.get("claim"), str)
         and valid_https_url(claim.get("source_url"))
