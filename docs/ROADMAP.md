@@ -36,7 +36,7 @@
 ## Exploit research — PS4 13.52
 - [x] Collect and document public community references for the reported Slopkit/Relapse flow and 13.52-specific HEN builds.
 - [x] Distinguish third-party research claims from HAIDER implementation and hardware validation.
-- [ ] Review source repositories, licenses, release provenance, and artifact hashes before considering reuse.
+- [x] Review public repository metadata, license presence, release provenance, and Git object pins. No reuse authorized; SHA-256 of binary bytes remains unverified.
 - [ ] Record exact console model and firmware test evidence; do not mark catalogue entries confirmed without a reproducible test.
 - [ ] Define an independently reviewed, non-destructive validation plan for authorized hardware.
 - [ ] Develop original components only where technically justified and supported by reproducible evidence.
