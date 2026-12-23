@@ -15,6 +15,7 @@ class FirmwareCompatibilityTests(unittest.TestCase):
         self.cat.write_text(json.dumps({"schema_version": 1, "records": []}))
         self.ev.write_text(json.dumps({"claims": [{
             "id": "scene",
+            "status": "community-reported",
             "claim": "Community documents 13.02 through 13.52",
             "source_url": "https://example.org/research"
         }]}))
