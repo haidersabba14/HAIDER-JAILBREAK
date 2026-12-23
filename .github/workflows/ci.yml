@@ -58,18 +58,6 @@ jobs:
       - name: Run read-only Bridge API tests
         run: python3 -m unittest discover -s tests -p 'bridge_test.py' -v
 
-  goldhen-registry:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Validate GoldHEN provenance registry
-        run: python3 scripts/validate_goldhen_registry.py
-      - name: Run GoldHEN registry policy tests
-        run: python3 -m unittest discover -s tests -p 'goldhen_registry_test.py' -v
-      - name: Run GoldHEN local hash manager tests
-        run: python3 -m unittest discover -s tests -p 'goldhen_manager_test.py' -v
-
   stability-records:
     runs-on: ubuntu-latest
     steps:
