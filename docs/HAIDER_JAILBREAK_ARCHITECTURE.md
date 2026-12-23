@@ -16,7 +16,7 @@ HAIDER JAILBREAK is an independent PS4 research and development project built fr
 |---|---|---|
 | Research Ledger | Track public claims, primary sources, lineage, dates, and confidence | Partial |
 | Firmware Catalogue | Store model/firmware records with evidence references | Schema and validator exist; verified records pending |
-| Compatibility Evaluator | Classify evidence without converting community claims into confirmed support | Host-side resolver exists |
+| Compatibility Evaluator | Classify evidence without converting community claims into confirmed support | Python and C++ resolvers use evidence-gated states |
 | HAIDER Core | Own project data contracts and independent host-side components | Initial C++17 foundation exists |
 | Diagnostics | Parse user-supplied reports and state unknown values safely | Prototype exists |
 | Test Evidence | Validate attributable test reports and reproducibility fields | Record template exists |
