@@ -70,7 +70,6 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
         validate_exact_record(record)
         state = record.get("evidence", "unknown")
         labels = {
-            "community-reported": ("community-research-only", "ادعاء مجتمعي فقط، وليس إثبات توافق."),
             "unknown": ("unknown", "لا توجد أدلة كافية."),
             "researching": ("research-in-progress", "الإصدار قيد البحث."),
             "community-reported": ("community-research-only", "ادعاء مجتمعي فقط، وليس إثبات توافق."),
