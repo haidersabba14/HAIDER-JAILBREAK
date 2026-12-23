@@ -58,6 +58,54 @@ class FirmwareCompatibilityTests(unittest.TestCase):
         self.assertEqual(inside["status"], "community-research-only")
         self.assertEqual(outside["status"], "no-record")
 
+
+    def test_rejected_claim_is_ignored(self):
+        self.ev.write_text(json.dumps({"claims": [{
+            "id": "rejected", "status": "rejected",
+            "claim": "Research reports firmware 13.52",
+            "source_url": "https://example.org/research"
+        }]}))
+        result = assess_compatibility("PS4 Pro", "13.52", self.cat, self.ev)
+        self.assertEqual(result["status"], "no-record")
+
+    def test_malformed_claim_source_is_ignored(self):
+        self.ev.write_text(json.dumps({"claims": [{
+            "id": "bad-source", "status": "community-reported",
+            "claim": "Research reports firmware 13.52",
+            "source_url": "javascript:alert(1)"
+        }]}))
+        result = assess_compatibility("PS4 Pro", "13.52", self.cat, self.ev)
+        self.assertEqual(result["status"], "no-record")
+
+    def test_unknown_claim_status_is_ignored(self):
+        self.ev.write_text(json.dumps({"claims": [{
+            "id": "unknown-status", "status": "independently-verified-ish",
+            "claim": "Research reports firmware 13.52",
+            "source_url": "https://example.org/research"
+        }]}))
+        result = assess_compatibility("PS4 Pro", "13.52", self.cat, self.ev)
+        self.assertEqual(result["status"], "no-record")
+
+    def test_independent_record_requires_attributable_metadata(self):
+        record = {
+            "model": "PS4 Pro", "firmware": "13.52",
+            "evidence": "independently-tested", "source_url": "https://example.org/test",
+            "verified_on": "2026-12-23"
+        }
+        self.cat.write_text(json.dumps({"schema_version": 1, "records": [record]}))
+        with self.assertRaises(ValueError):
+            assess_compatibility("PS4 Pro", "13.52", self.cat, self.ev)
+
+    def test_bad_exact_record_source_rejected(self):
+        record = {
+            "model": "PS4 Pro", "firmware": "13.52",
+            "evidence": "community-reported", "source_url": "file:///tmp/test",
+            "verified_on": ""
+        }
+        self.cat.write_text(json.dumps({"schema_version": 1, "records": [record]}))
+        with self.assertRaises(ValueError):
+            assess_compatibility("PS4 Pro", "13.52", self.cat, self.ev)
+
     def test_unknown_firmware(self):
         self.assertEqual(
             assess_compatibility("PS4 Pro", "99.99", self.cat, self.ev)["status"],
