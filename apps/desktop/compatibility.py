@@ -52,7 +52,7 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
 
     def claim_covers(claim, requested):
         ranges = re.findall(
-            r"([0-9]+(?:\.[0-9]+)*)\s+(?:through|to|-)\s+([0-9]+(?:\.[0-9]+)*)",
+            r"([0-9]+(?:\.[0-9]+)*)\s*(?:through|to|-|–|—)\s*([0-9]+(?:\.[0-9]+)*)",
             claim, flags=re.IGNORECASE,
         )
         if requested in claim:
