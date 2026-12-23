@@ -1,17 +1,45 @@
 # Firmware detection and compatibility routing
 
 ## Input contract
-The detector accepts only user-provided diagnostic values: model (PS4 Fat, PS4 Slim, PS4 Pro) and dotted-numeric firmware. It does not query the console, serial number, network, or kernel.
+
+The resolver accepts user-provided values only:
+- Model: PS4 Fat, PS4 Slim, or PS4 Pro.
+- Firmware: dotted numeric notation such as 13.52.
+
+It does not probe the console, read serial numbers, inspect memory, access the kernel, or infer the firmware from network traffic.
 
 ## Evidence states
-- confirmed: exact model + exact firmware record with reviewed HTTPS evidence.
-- tested: a test record exists but has not passed independent confirmation.
-- researching: sources are under review.
-- unknown: insufficient evidence.
-- community-research-only: community material mentions the firmware but does not prove compatibility for the selected model.
+
+| State | Meaning |
+|---|---|
+| unknown | No sufficient source record. |
+| researching | A source is being reviewed. |
+| community-reported | A community page or project makes a claim. |
+| independently-tested | An attributable test record exists with exact console model code, method, result, reviewer, date, and HTTPS evidence. |
+| reproduced | A repeat test record exists. Independent review is still required before public support claims. |
+
+There is deliberately no `confirmed` state. A compatibility database cannot prove that a jailbreak is working merely by storing a label.
 
 ## Routing
-The resolver routes to documentation review only: manual-source-review, review-evidence, add-reviewed-evidence, or no-record. It never selects an exploit, payload, or activation sequence.
+
+The resolver routes only to documentation actions:
+- `manual-source-review`
+- `review-evidence`
+- `add-reviewed-evidence`
+- `no-record`
+
+It never selects an exploit, payload, loader, or activation sequence.
 
 ## Catalogue policy
-The catalogue remains empty until an exact model/firmware claim has adequate evidence. This avoids fabricating rows for every firmware version or presenting a community claim as a device test.
+
+The catalogue remains empty until exact model/firmware evidence is reviewed. Community references are kept in the research ledger and are never converted into model-specific hardware results.
+
+For independently-tested and reproduced records, the validator requires:
+- exact PS4 family and firmware;
+- console model code;
+- test identifier and date;
+- documented test method and result summary;
+- reviewer attribution;
+- HTTPS evidence link.
+
+These requirements describe passive documentation and review. They do not authorize or implement exploit execution.
