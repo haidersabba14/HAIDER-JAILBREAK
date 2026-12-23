@@ -1,23 +1,49 @@
 #!/usr/bin/env python3
-"""Dependency-free structural and policy validator for the firmware catalogue."""
-
+"""Strict validator for evidence-labelled PS4 model/firmware records."""
 import datetime as dt
 import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "data/firmware/catalogue.json"
 MODELS = {"PS4 Fat", "PS4 Slim", "PS4 Pro"}
-EVIDENCE = {"unknown", "researching", "tested", "confirmed"}
+EVIDENCE = {"unknown", "researching", "community-reported", "independently-tested", "reproduced"}
 VERSION = re.compile(r"^[0-9]+(?:\.[0-9]+)*$")
-HTTPS = re.compile(r"^https://[^\s]+$")
+REQUIRED = {"model", "firmware", "evidence", "source_url", "verified_on"}
+OPTIONAL = {"test_id", "console_model_code", "test_method", "result_summary", "reviewer"}
+FIELDS = REQUIRED | OPTIONAL
 
 
 def fail(message):
     print(f"ERROR: {message}", file=sys.stderr)
     return 1
+
+
+def https_url(value):
+    if not isinstance(value, str) or not value:
+        return False
+    try:
+        parsed = urlsplit(value)
+        return parsed.scheme == "https" and bool(parsed.netloc) and not any(c.isspace() for c in value)
+    except ValueError:
+        return False
+
+
+def nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def valid_date(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        dt.date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
 
 
 def main():
@@ -28,23 +54,22 @@ def main():
 
     if not isinstance(data, dict) or set(data) != {"schema_version", "records"}:
         return fail("root must contain only schema_version and records")
-    if data["schema_version"] != 1:
-        return fail("schema_version must be 1")
+    if type(data["schema_version"]) is not int or data["schema_version"] != 1:
+        return fail("schema_version must be integer 1")
     if not isinstance(data["records"], list):
         return fail("records must be an array")
 
     seen = set()
     for index, record in enumerate(data["records"]):
         where = f"records[{index}]"
-        required = {"model", "firmware", "evidence", "source_url", "verified_on"}
-        if not isinstance(record, dict) or set(record) != required:
-            return fail(f"{where} must contain exactly {sorted(required)}")
-        if record["model"] not in MODELS:
+        if not isinstance(record, dict) or not REQUIRED.issubset(record) or set(record) - FIELDS:
+            return fail(f"{where} has missing or unknown fields")
+        if not isinstance(record["model"], str) or record["model"] not in MODELS:
             return fail(f"{where}.model is unsupported")
         firmware = record["firmware"]
         if not isinstance(firmware, str) or len(firmware) > 32 or not VERSION.fullmatch(firmware):
             return fail(f"{where}.firmware must be dotted numeric notation")
-        if record["evidence"] not in EVIDENCE:
+        if not isinstance(record["evidence"], str) or record["evidence"] not in EVIDENCE:
             return fail(f"{where}.evidence is unsupported")
 
         pair = (record["model"], firmware)
@@ -54,17 +79,20 @@ def main():
 
         source = record["source_url"]
         verified = record["verified_on"]
-        if not isinstance(source, str) or not isinstance(verified, str):
-            return fail(f"{where} source_url and verified_on must be strings")
-        if record["evidence"] == "confirmed":
-            if not HTTPS.fullmatch(source):
-                return fail(f"{where}: confirmed records require an HTTPS source_url")
-            try:
-                dt.date.fromisoformat(verified)
-            except ValueError:
-                return fail(f"{where}: confirmed records require verified_on in YYYY-MM-DD format")
-        elif source and not HTTPS.fullmatch(source):
+        if record["evidence"] in {"community-reported", "independently-tested", "reproduced"}:
+            if not https_url(source):
+                return fail(f"{where}: evidence requires an HTTPS source_url")
+        elif source != "" and not https_url(source):
             return fail(f"{where}.source_url must be empty or HTTPS")
+
+        if record["evidence"] in {"independently-tested", "reproduced"}:
+            for field in ("test_id", "console_model_code", "test_method", "result_summary", "reviewer"):
+                if not nonempty(record.get(field)):
+                    return fail(f"{where}: {record['evidence']} requires {field}")
+            if not valid_date(verified):
+                return fail(f"{where}: {record['evidence']} requires verified_on YYYY-MM-DD")
+        elif verified != "" and not valid_date(verified):
+            return fail(f"{where}.verified_on must be empty or YYYY-MM-DD")
 
     print(f"Firmware catalogue valid: {len(data['records'])} record(s).")
     return 0
