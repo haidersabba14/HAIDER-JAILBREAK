@@ -13,7 +13,7 @@
 ## Day 3 — Firmware catalogue
 - [x] Define JSON Schema and validation contract.
 - [x] Add an intentionally empty catalogue; no unsupported compatibility claims.
-- [ ] Add sourced records only after evidence review and independent verification.
+- [x] Add a read-only exact model/firmware lookup engine and synthetic unit tests.\n- [ ] Add sourced records only after evidence review and independent verification.
 
 ## Day 4 — Read-only device information
 - [x] Define passive DeviceInfo data contract and unknown-state behavior.
