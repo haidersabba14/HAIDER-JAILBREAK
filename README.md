@@ -27,6 +27,8 @@ python3 -m unittest discover -s tests -v
 python3 scripts/validate_firmware_catalogue.py
 python3 scripts/validate_research_evidence.py
 python3 scripts/validate_stability_records.py
+python3 -m unittest discover -s tests -p 'stability_ingest_test.py' -v
+python3 scripts/ingest_stability_record.py path/to/passive-record.json
 python3 scripts/stability_report.py --output stability-report.md
 ~~~
 
