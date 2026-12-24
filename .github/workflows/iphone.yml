@@ -28,9 +28,15 @@ jobs:
           cp -R "$RUNNER_TEMP/HaiderJailbreak.xcarchive/Products/Applications/HaiderJailbreak.app" "$RUNNER_TEMP/Payload/"
           cd "$RUNNER_TEMP"
           /usr/bin/zip -qry HaiderJailbreak-unsigned.ipa Payload
-      - name: Upload unsigned IPA
+      - name: Generate IPA SHA-256 checksum
+        run: |
+          python3 -c "import hashlib,pathlib; p=pathlib.Path(r'${{ runner.temp }}/HaiderJailbreak-unsigned.ipa'); pathlib.Path(str(p)+'.sha256').write_text(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\\n', encoding='utf-8')"
+      - name: Upload unsigned IPA and checksum
         uses: actions/upload-artifact@v4
         with:
           name: HaiderJailbreak-unsigned-IPA
-          path: "${{ runner.temp }}/HaiderJailbreak-unsigned.ipa"
+          path: |
+            ${{ runner.temp }}/HaiderJailbreak-unsigned.ipa
+            ${{ runner.temp }}/HaiderJailbreak-unsigned.ipa.sha256
           if-no-files-found: error
+          retention-days: 30
