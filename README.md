@@ -13,7 +13,7 @@ HAIDER JAILBREAK is an independent project. It is not a GoldHEN fork, derivative
 - Evidence-aware compatibility resolver. Community claims are never treated as device tests; the catalogue intentionally has no generic confirmed state.
 - Research evidence register and public PS4 13.52 source review.
 - Third-party provenance and license audit. No third-party exploit binaries are imported or executed.
-- Desktop diagnostic viewer plus HAIDER Engine v0.4.0: an offline orchestration CLI that parses a user-supplied model/firmware report, evaluates the evidence catalogue, and emits structured JSON. It never probes the console or executes exploits.
+- Desktop diagnostic viewer plus HAIDER Engine v0.5.0: an offline orchestration CLI that parses a user-supplied model/firmware report with optional CUH model code and firmware-source metadata, evaluates the evidence catalogue, and emits structured JSON. It never probes the console or executes exploits.
 - Read-only localhost Bridge API scaffold (v0.1.2) with IPv4/IPv6 loopback binding, explicit disconnected state, and restrictive response headers. It does not connect to a real PS4.
 - iPhone SwiftUI dashboard prototype and unsigned IPA workflow.
 - Non-destructive stability record template, strict validator, and Markdown report generator. Executed records require exact console model code, method, observations, reviewer, and HTTPS evidence. Duplicate IDs and unsupported test types are rejected. No physical PS4 stability test is claimed.
@@ -43,7 +43,7 @@ Python 3.10+ with Tkinter:
 ~~~sh
 python apps/desktop/haider_desktop.py
 ~~~
-The desktop app reads only a local diagnostic file selected by the user. Model and firmware are not automatically detected from the console.
+The desktop app reads only a local diagnostic file selected by the user. Model, CUH model code, and firmware are user-supplied; the app validates their format and family consistency but does not automatically detect them from the console.
 
 ## PS4 Bridge
 Python 3.10+:
