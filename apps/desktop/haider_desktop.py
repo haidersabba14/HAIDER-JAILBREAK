@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import tkinter as tk
+import json
 import sys
 from tkinter import filedialog, messagebox
 from pathlib import Path
 
 from diagnostic_parser import parse_report
-from compatibility import assess_compatibility
+from haider_engine import evaluate_report
 
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
 
@@ -50,6 +51,9 @@ class HaiderDesktop(tk.Tk):
         self.sources.pack(anchor="w", pady=(8, 0))
         self.model = self.value_row(panel, "CONSOLE MODEL")
         self.firmware = self.value_row(panel, "FIRMWARE")
+        self.latest_assessment = None
+        self.export_button = tk.Button(panel, text="EXPORT ASSESSMENT JSON", command=self.export_assessment, state="disabled", bg="#26364d", fg=self.FG, relief="flat", padx=14, pady=8, font=("Segoe UI", 9, "bold"))
+        self.export_button.pack(anchor="w", pady=(12, 0))
         self.note = tk.Label(panel, text="Compatibility: UNKNOWN — a parsed report does not prove jailbreak support.",
                              bg=self.PANEL, fg="#f4c46b", justify="left",
                              wraplength=650, font=("Segoe UI", 10))
@@ -86,15 +90,34 @@ class HaiderDesktop(tk.Tk):
         self.status.configure(text=f"Loaded: {Path(selected).name}", fg="#64d99b")
         if data.get("model") and data.get("firmware"):
             try:
-                result = assess_compatibility(data["model"], data["firmware"],
+                result = evaluate_report(raw,
                     ROOT / "data/firmware/catalogue.json", ROOT / "research/evidence.json")
-                self.note.configure(text=f"التوافق: {result['status']} — {result['message']}")
-                self.sources.configure(text="المصادر: " + (" | ".join(result["sources"]) if result["sources"] else "لا توجد"))
+                self.latest_assessment = result
+                self.export_button.configure(state="normal")
+                assessment = result["assessment"]
+                self.note.configure(text=f"التقييم: {assessment['status']} — {assessment['message']} | تأكيد الجيلبريك: لا")
+                self.sources.configure(text="المصادر: " + (" | ".join(assessment["sources"]) if assessment["sources"] else "لا توجد"))
             except (OSError, ValueError, KeyError) as exc:
                 self.note.configure(text=f"تعذر تقييم السجل: {exc}")
         else:
+            self.latest_assessment = None
+            self.export_button.configure(state="disabled")
             self.note.configure(text="يلزم إدخال الموديل وإصدار Firmware معاً لتقييم سجل البحث.")
             self.sources.configure(text="")
+
+
+    def export_assessment(self) -> None:
+        if self.latest_assessment is None:
+            return
+        destination = filedialog.asksaveasfilename(title="Export HAIDER assessment", defaultextension=".json", filetypes=[("JSON report", "*.json")])
+        if not destination:
+            return
+        try:
+            Path(destination).write_text(json.dumps(self.latest_assessment, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        except OSError as exc:
+            messagebox.showerror("Export failed", str(exc))
+            return
+        self.status.configure(text=f"Assessment exported: {Path(destination).name}", fg="#64d99b")
 
 
 if __name__ == "__main__":
