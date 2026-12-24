@@ -9,11 +9,14 @@ MODEL_SET = {"PS4 Fat", "PS4 Slim", "PS4 Pro"}
 VERSION_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)*$")
 
 
-def assess_compatibility(model, firmware, catalogue_path, evidence_path):
+def assess_compatibility(model, firmware, catalogue_path, evidence_path, model_code=None):
     if not isinstance(model, str) or model not in MODEL_SET:
         raise ValueError("Unsupported PS4 model.")
     if not isinstance(firmware, str) or not VERSION_RE.fullmatch(firmware):
         raise ValueError("Firmware must use dotted numeric notation.")
+
+    if model_code is not None and model_family_from_code(model_code) != model:
+        raise ValueError("PS4 model code is invalid or does not match the selected model family.")
 
     catalogue = json.loads(Path(catalogue_path).read_text(encoding="utf-8"))
     evidence = json.loads(Path(evidence_path).read_text(encoding="utf-8"))
@@ -68,6 +71,22 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path):
     if matches:
         record = matches[0]
         validate_exact_record(record)
+        if record.get("evidence") in {"independently-tested", "reproduced"}:
+            required_code = record.get("console_model_code", "")
+            if not model_code:
+                return {
+                    "model": model, "firmware": firmware, "status": "model-code-required",
+                    "message": "هذا الدليل يخص رمز موديل CUH محدداً؛ أدخل رمز جهازك لمطابقة الدليل بدقة.",
+                    "sources": [record["source_url"]], "next_step": "provide-model-code",
+                    "test_id": record.get("test_id", ""),
+                }
+            if model_code != required_code:
+                return {
+                    "model": model, "firmware": firmware, "status": "model-code-mismatch",
+                    "message": "رمز موديل جهازك لا يطابق رمز الموديل الموجود في سجل الاختبار.",
+                    "sources": [record["source_url"]], "next_step": "review-exact-model-evidence",
+                    "test_id": record.get("test_id", ""),
+                }
         state = record.get("evidence", "unknown")
         labels = {
             "unknown": ("unknown", "لا توجد أدلة كافية."),
