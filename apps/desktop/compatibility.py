@@ -62,6 +62,8 @@ def assess_compatibility(model, firmware, catalogue_path, evidence_path, model_c
         verified = record.get("verified_on")
         if state in {"independently-tested", "reproduced"}:
             required = ("test_id", "console_model_code", "test_method", "result_summary", "reviewer")
+            if model_family_from_code(record.get("console_model_code")) != record.get("model"):
+                raise ValueError("Independent evidence console_model_code does not match its model family.")
             if any(not isinstance(record.get(field), str) or not record[field].strip() for field in required):
                 raise ValueError("Independent evidence requires complete attributable test metadata.")
             try:
