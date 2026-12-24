@@ -74,7 +74,7 @@ class FirmwareCatalogueTests(unittest.TestCase):
             "evidence": "independently-tested",
             "source_url": "https://example.org/test",
             "verified_on": "2026-12-23",
-            "test_id": "test-1352", "console_model_code": "CUH-XXXX",
+            "test_id": "test-1352", "console_model_code": "CUH-1216A",
             "test_method": "documented passive observation",
             "result_summary": "Observed status recorded",
             "reviewer": "",
