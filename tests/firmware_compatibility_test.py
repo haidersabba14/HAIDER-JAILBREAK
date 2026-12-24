@@ -126,6 +126,18 @@ class FirmwareCompatibilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assess_compatibility("PS4 Pro", "13.52", self.cat, self.ev)
 
+    def test_repository_evidence_keeps_1352_as_community_research_only(self):
+        root = Path(__file__).resolve().parents[1]
+        catalogue = root / "data/firmware/catalogue.json"
+        evidence = root / "research/evidence.json"
+        for model in ("PS4 Fat", "PS4 Slim", "PS4 Pro"):
+            with self.subTest(model=model):
+                result = assess_compatibility(model, "13.52", catalogue, evidence)
+                self.assertEqual(result["status"], "community-research-only")
+                self.assertEqual(result["next_step"], "manual-source-review")
+                self.assertTrue(result["sources"])
+                self.assertEqual(result["test_id"], "")
+
     def test_unknown_firmware(self):
         self.assertEqual(
             assess_compatibility("PS4 Pro", "99.99", self.cat, self.ev)["status"],
