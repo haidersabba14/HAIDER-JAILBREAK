@@ -23,7 +23,8 @@ def evaluate_report(raw: str, catalogue_path: str | Path, evidence_path: str | P
     if missing:
         raise ValueError("Diagnostic report is missing required fields: " + ", ".join(sorted(missing)))
     assessment = assess_compatibility(
-        report["model"], report["firmware"], catalogue_path, evidence_path
+        report["model"], report["firmware"], catalogue_path, evidence_path,
+        model_code=report.get("model_code"),
     )
     return {
         "engine": "HAIDER Engine",
