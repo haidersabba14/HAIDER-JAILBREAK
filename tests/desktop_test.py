@@ -18,6 +18,24 @@ class DesktopDiagnosticTests(unittest.TestCase):
     def test_allows_one_field(self):
         self.assertEqual(MODULE.parse_report("firmware=9.00"), {"firmware": "9.00"})
 
+    def test_accepts_model_code_matching_family(self):
+        self.assertEqual(
+            MODULE.parse_report("model=PS4 Pro\nmodel_code=CUH-7216B\nfirmware=13.52\nfirmware_source=system-settings"),
+            {"model": "PS4 Pro", "model_code": "CUH-7216B", "firmware": "13.52", "firmware_source": "system-settings"},
+        )
+
+    def test_rejects_model_code_family_mismatch(self):
+        with self.assertRaises(ValueError):
+            MODULE.parse_report("model=PS4 Fat\nmodel_code=CUH-2216B")
+
+    def test_rejects_unknown_model_code(self):
+        with self.assertRaises(ValueError):
+            MODULE.parse_report("model_code=CUH-9916B")
+
+    def test_rejects_bad_firmware_source(self):
+        with self.assertRaises(ValueError):
+            MODULE.parse_report("firmware_source=internet")
+
     def test_rejects_duplicate(self):
         with self.assertRaises(ValueError):
             MODULE.parse_report("model=PS4 Fat\nmodel=PS4 Pro")
