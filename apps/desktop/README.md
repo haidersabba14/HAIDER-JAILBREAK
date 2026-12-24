@@ -4,7 +4,7 @@ A dependency-free Python/Tkinter diagnostic and evidence-review application for 
 
 ## Features
 - Black/blue desktop interface.
-- Imports a user-selected local text report containing `model=` and `firmware=`.
+- Imports a user-selected local text report containing `model=` and `firmware=`; optional `model_code=` and `firmware_source=` are supported.
 - Uses the HAIDER Engine v0.4.0 assessment core.
 - Displays evidence status and source references.
 - Exports the assessment as a portable JSON file.
