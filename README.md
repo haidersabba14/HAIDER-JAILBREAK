@@ -32,6 +32,12 @@ python3 scripts/ingest_stability_record.py path/to/passive-record.json
 python3 scripts/stability_report.py --output stability-report.md
 ~~~
 
+## PS4 Web launcher
+
+The single-button web launcher is in `apps/ps4-web/`. It redirects PS4 browser users to the third-party `X-F1REBALL-X/ps4jb` host, whose README claims support through 13.52. This is an external project, not a HAIDER exploit implementation or independent validation. Its repository states that it ships `hen.bin`, `goldhen.bin`, and `ps4debug.bin`; review its AGPL-3.0 license and NOTICE before use. HAIDER does not bundle, audit, or control those payloads. The launcher does not establish that a particular console is compatible or that a jailbreak succeeded.
+
+A GitHub Pages deployment workflow is defined in `.github/workflows/pages.yml`. Deployment still depends on GitHub Pages being enabled for this repository and the Actions run completing successfully.
+
 ## Desktop Edition
 Python 3.10+ with Tkinter:
 ~~~sh
