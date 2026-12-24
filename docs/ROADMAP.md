@@ -58,6 +58,8 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [ ] Implement an authorized, read-only PS4-side status integration.
 - [ ] Perform physical-device validation and independent review before any jailbreak release claim.
 - [ ] Verify companion app builds and signed release artifacts.
+- [x] Add SHA-256 sidecars to Desktop and unsigned iPhone CI artifacts.
+- [x] Validate unsigned iPhone IPA ZIP integrity and app-bundle Info.plist during CI.
 - [ ] Complete current multi-platform Desktop build and inspect packaged artifacts.
 - [x] Refresh iPhone and PS4 web dashboards to remove stale HEN features and show current Bridge limitations.
 
@@ -65,7 +67,8 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [ ] No compatibility claim without source-backed evidence.
 - [ ] No "working jailbreak" claim without repeatable physical-device test evidence.
 - [ ] No third-party code or binary reuse without provenance and license review.
-- [ ] Publish reproducible build instructions and artifact checksums.
+- [x] Generate SHA-256 sidecar checksums for Desktop and unsigned iPhone CI artifacts.
+- [ ] Publish reproducible build instructions and verify downloaded artifact checksums.
 - [ ] Complete independent security review before release.
 
 ## Current status
