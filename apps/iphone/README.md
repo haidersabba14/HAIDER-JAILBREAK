@@ -50,4 +50,4 @@ xcodegen generate
 xcodebuild -project HaiderJailbreak.xcodeproj -scheme HaiderJailbreak -sdk iphoneos -configuration Release -archivePath build/HaiderJailbreak.xcarchive archive CODE_SIGNING_ALLOWED=NO
 ```
 
-An installable IPA must be signed with a valid Apple development certificate and provisioning profile. An unsigned archive is not installable as-is.
+CI produces an **unsigned preview IPA** and a sibling `.sha256` checksum file. The workflow checks ZIP integrity and confirms the app bundle contains an Info.plist before upload. An installable IPA must be signed with a valid Apple development certificate and provisioning profile. The unsigned artifact is not installable as-is. CI success validates packaging only, not jailbreak functionality.
