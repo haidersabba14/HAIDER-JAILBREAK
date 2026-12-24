@@ -48,12 +48,25 @@ class FirmwareCatalogueTests(unittest.TestCase):
             "evidence": "independently-tested",
             "source_url": "https://example.org/test",
             "verified_on": "2026-12-23",
-            "test_id": "test-1352", "console_model_code": "CUH-XXXX",
+            "test_id": "test-1352", "console_model_code": "CUH-1216A",
             "test_method": "documented passive observation",
             "result_summary": "Observed status recorded",
             "reviewer": "Independent reviewer",
         }])
         self.assertEqual(validator.main(), 0)
+
+    def test_independent_test_rejects_model_code_family_mismatch(self):
+        self.write([{
+            "model": "PS4 Pro", "firmware": "13.52",
+            "evidence": "independently-tested",
+            "source_url": "https://example.org/test",
+            "verified_on": "2026-12-23",
+            "test_id": "test-1352", "console_model_code": "CUH-1216A",
+            "test_method": "documented passive observation",
+            "result_summary": "Observed status recorded",
+            "reviewer": "Independent reviewer",
+        }])
+        self.assertEqual(validator.main(), 1)
 
     def test_independent_test_missing_reviewer_is_rejected(self):
         self.write([{
