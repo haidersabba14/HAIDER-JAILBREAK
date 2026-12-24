@@ -1,6 +1,6 @@
 # HAIDER JAILBREAK Capability Matrix
 
-Reviewed: 2026-12-23
+Reviewed: 2026-12-24
 
 HAIDER JAILBREAK is an independent PS4 research and diagnostics project. GoldHEN and third-party HEN management or activation are outside the project's scope. This matrix separates implemented software from work that remains unverified.
 
@@ -17,7 +17,8 @@ HAIDER JAILBREAK is an independent PS4 research and diagnostics project. GoldHEN
 | iPhone Edition | Prototype | SwiftUI dashboard UI and documented Bridge limitation | Signed build and secure LAN pairing only after independent review |
 | PS4 Web Edition | Research dashboard | Static status and documentation page | Keep all displayed capability states synchronized with repository facts |
 | Device Bridge | Localhost-only scaffold | Read-only health/status endpoints, loopback-only bind, restrictive response headers | Authenticated pairing, threat model, and authorized read-only PS4 integration |
-| Stability evidence | Validator and report generator | Passive-only record format with exact model code, method, observations, reviewer, and HTTPS evidence | Real authorized observations and independent review |
+| Stability evidence | Validator and report generator | Passive-only record format with exact model code, method, observations, reviewer, and HTTPS evidence; physical-console evidence protocol documented | Real authorized observations and independent review |
+| Kernel and activation evidence | Not implemented / no proof | Explicit release gates document what evidence would be required | No kernel-privilege, payload activation, or end-to-end success claim can be made without independently reviewed hardware evidence |
 | Original jailbreak implementation | Not implemented | No original exploit chain or payload execution code | This project does not claim a working jailbreak; no kernel exploit or payload activation chain is supplied here |
 
 ## Verified implementation facts
@@ -30,6 +31,7 @@ HAIDER JAILBREAK is an independent PS4 research and diagnostics project. GoldHEN
 - The iPhone app is a prototype; an unsigned archive is not an installable IPA.
 - CI success verifies host-side builds and tests only. It does not verify jailbreak functionality or physical-device stability.
 - No original HAIDER exploit chain, payload loader, activation sequence, or successful physical-console test is present.
+- The physical-console evidence protocol and kernel/activation evidence gates are documented in `docs/PHYSICAL_CONSOLE_EVIDENCE_PROTOCOL.md` and `docs/KERNEL_AND_ACTIVATION_EVIDENCE_GATES.md`.
 
 ## Release gates
 
@@ -37,4 +39,5 @@ HAIDER JAILBREAK is an independent PS4 research and diagnostics project. GoldHEN
 2. Require complete, attributable metadata before accepting independent test records.
 3. Keep LAN pairing disabled until authentication, authorization, replay protection, and a security review are complete.
 4. Require repeatable passive observations and independent review before publishing stability claims.
-5. Clearly label prototypes and unavailable functions. Never represent a UI state or CI result as a working jailbreak.
+5. Do not infer kernel privileges or activation from UI, browser, CI, or community claims.
+6. Clearly label prototypes and unavailable functions. Never represent a UI state or CI result as a working jailbreak.
