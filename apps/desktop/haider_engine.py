@@ -9,8 +9,12 @@ import argparse
 import json
 from pathlib import Path
 
-from apps.desktop.compatibility import assess_compatibility
-from apps.desktop.diagnostic_parser import parse_report
+try:
+    from .compatibility import assess_compatibility
+    from .diagnostic_parser import parse_report
+except ImportError:  # Direct execution from the desktop folder
+    from compatibility import assess_compatibility
+    from diagnostic_parser import parse_report
 
 
 def evaluate_report(raw: str, catalogue_path: str | Path, evidence_path: str | Path) -> dict:
