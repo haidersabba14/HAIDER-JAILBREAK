@@ -78,6 +78,8 @@ class HaiderDesktop(tk.Tk):
         )
         if not selected:
             return
+        self.latest_assessment = None
+        self.export_button.configure(state="disabled")
         try:
             raw = Path(selected).read_text(encoding="utf-8")
             data = parse_report(raw)
