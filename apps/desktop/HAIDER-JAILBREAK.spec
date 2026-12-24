@@ -9,7 +9,7 @@ a = Analysis(
         (str(ROOT / "data/firmware/catalogue.json"), "data/firmware"),
         (str(ROOT / "research/evidence.json"), "research"),
     ],
-    hiddenimports=["compatibility", "diagnostic_parser"],
+    hiddenimports=["compatibility", "diagnostic_parser", "haider_engine"],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
