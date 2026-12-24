@@ -119,7 +119,7 @@ class HaiderDesktop(tk.Tk):
         if not destination:
             return
         try:
-            Path(destination).write_text(json.dumps(self.latest_assessment, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            Path(destination).write_text(json.dumps(self.latest_assessment, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
         except OSError as exc:
             messagebox.showerror("Export failed", str(exc))
             return
