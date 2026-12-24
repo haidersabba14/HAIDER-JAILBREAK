@@ -1,4 +1,4 @@
-"""HAIDER Engine v0.4: offline diagnostic orchestration only.
+"""HAIDER Engine v0.5: offline diagnostic orchestration only.
 
 Consumes a user-supplied report, evaluates evidence, and emits a structured
 assessment. It never connects to a console or launches exploit code.
