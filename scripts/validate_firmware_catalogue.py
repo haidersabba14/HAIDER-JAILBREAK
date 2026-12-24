@@ -46,6 +46,20 @@ def valid_date(value):
         return False
 
 
+def model_family(model_code):
+    match = MODEL_CODE.fullmatch(model_code) if isinstance(model_code, str) else None
+    if not match:
+        return None
+    prefix = int(match.group(1)[:2])
+    if 10 <= prefix <= 12:
+        return "PS4 Fat"
+    if 20 <= prefix <= 22:
+        return "PS4 Slim"
+    if 70 <= prefix <= 72:
+        return "PS4 Pro"
+    return None
+
+
 def main():
     try:
         data = json.loads(CATALOGUE.read_text(encoding="utf-8"))
@@ -89,6 +103,8 @@ def main():
             for field in ("test_id", "console_model_code", "test_method", "result_summary", "reviewer"):
                 if not nonempty(record.get(field)):
                     return fail(f"{where}: {record['evidence']} requires {field}")
+            if model_family(record["console_model_code"]) != record["model"]:
+                return fail(f"{where}.console_model_code does not match model family")
             if not valid_date(verified):
                 return fail(f"{where}: {record['evidence']} requires verified_on YYYY-MM-DD")
         elif verified != "" and not valid_date(verified):
