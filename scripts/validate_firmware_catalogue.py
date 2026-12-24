@@ -12,6 +12,7 @@ CATALOGUE = ROOT / "data/firmware/catalogue.json"
 MODELS = {"PS4 Fat", "PS4 Slim", "PS4 Pro"}
 EVIDENCE = {"unknown", "researching", "community-reported", "independently-tested", "reproduced"}
 VERSION = re.compile(r"^[0-9]+(?:\.[0-9]+)*$")
+MODEL_CODE = re.compile(r"^CUH-([0-9]{4})[A-Z]?$")
 REQUIRED = {"model", "firmware", "evidence", "source_url", "verified_on"}
 OPTIONAL = {"test_id", "console_model_code", "test_method", "result_summary", "reviewer"}
 FIELDS = REQUIRED | OPTIONAL
