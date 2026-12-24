@@ -27,11 +27,11 @@ def evaluate_report(raw: str, catalogue_path: str | Path, evidence_path: str | P
     )
     return {
         "engine": "HAIDER Engine",
-        "engine_version": "0.4.0",
+        "engine_version": "0.5.0",
         "mode": "offline-evidence-assessment",
         "console_connection": "not-connected",
         "exploit_execution": "not-available",
-        "input": {"model": report["model"], "firmware": report["firmware"]},
+        "input": {key: report[key] for key in ("model", "model_code", "firmware", "firmware_source") if key in report},
         "assessment": assessment,
         "jailbreak_confirmed": False,
         "notice": "This report assesses published evidence only. It does not test the console or confirm jailbreak operation.",
