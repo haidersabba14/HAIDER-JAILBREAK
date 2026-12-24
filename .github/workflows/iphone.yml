@@ -28,6 +28,11 @@ jobs:
           cp -R "$RUNNER_TEMP/HaiderJailbreak.xcarchive/Products/Applications/HaiderJailbreak.app" "$RUNNER_TEMP/Payload/"
           cd "$RUNNER_TEMP"
           /usr/bin/zip -qry HaiderJailbreak-unsigned.ipa Payload
+      - name: Validate packaged IPA structure
+        run: |
+          /usr/bin/unzip -t "$RUNNER_TEMP/HaiderJailbreak-unsigned.ipa"
+          test -f "$RUNNER_TEMP/Payload/HaiderJailbreak.app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$RUNNER_TEMP/Payload/HaiderJailbreak.app/Info.plist"
       - name: Generate IPA SHA-256 checksum
         run: |
           python3 -c "import hashlib,pathlib; p=pathlib.Path(r'${{ runner.temp }}/HaiderJailbreak-unsigned.ipa'); pathlib.Path(str(p)+'.sha256').write_text(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\\n', encoding='utf-8')"
