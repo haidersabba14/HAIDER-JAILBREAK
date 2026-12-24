@@ -13,8 +13,8 @@ HAIDER JAILBREAK is an independent PS4 research and diagnostics project. GoldHEN
 | Python compatibility resolver | Implemented | Exact lookup, version-range parsing for community research, fail-closed status/source checks | Cross-check all result classes against the canonical evidence policy |
 | C++ compatibility core | Implemented | Exact model/firmware lookup; distinct community, independently-tested, and reproduced states | Add schema parity tests and fuzz malformed input |
 | Diagnostic parser | Implemented | User-supplied plain-text report parser with strict fields, CUH model-code family validation, and firmware-source metadata | Additional fuzz and encoding tests; physical model discovery remains manual |
-| Desktop Edition | Integrated prototype | Read-only viewer using HAIDER Engine v0.5.0; exports structured JSON assessment reports | Complete current Windows/macOS/Linux package verification |
-| iPhone Edition | Prototype | SwiftUI dashboard UI and documented Bridge limitation | Signed build and secure LAN pairing only after independent review |
+| Desktop Edition | Integrated prototype | Read-only viewer using HAIDER Engine v0.5.0; exports structured JSON assessment reports | Inspect current Windows/macOS/Linux packages and their SHA-256 sidecars |
+| iPhone Edition | Prototype | SwiftUI dashboard UI and documented Bridge limitation | Signed build; current CI artifact is unsigned and accompanied by a checksum. Secure LAN pairing only after independent review |
 | PS4 Web Edition | Research dashboard | Static status and documentation page | Keep all displayed capability states synchronized with repository facts |
 | Device Bridge | Localhost-only scaffold | Read-only health/status endpoints, loopback-only bind, restrictive response headers | Authenticated pairing, threat model, and authorized read-only PS4 integration |
 | Stability evidence | Validator and report generator | Passive-only record format with exact model code, method, observations, reviewer, and HTTPS evidence; physical-console evidence protocol documented | Real authorized observations and independent review |
@@ -27,7 +27,7 @@ HAIDER JAILBREAK is an independent PS4 research and diagnostics project. GoldHEN
 - Community research claims are not converted into hardware test results.
 - The Python and C++ evaluators do not contain a generic confirmation state.
 - The Bridge binds to loopback only and reports not_connected; it does not communicate with a PS4.
-- HAIDER Engine v0.4.0 is an offline assessment tool; it does not probe a console or execute exploits.
+- HAIDER Engine v0.5.0 is an offline assessment tool; it does not probe a console or execute exploits.
 - The iPhone app is a prototype; an unsigned archive is not an installable IPA.
 - CI success verifies host-side builds and tests only. It does not verify jailbreak functionality or physical-device stability.
 - No original HAIDER exploit chain, payload loader, activation sequence, or successful physical-console test is present.
