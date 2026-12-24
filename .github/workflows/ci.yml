@@ -49,6 +49,8 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'desktop_test.py' -v
       - name: Run firmware compatibility tests
         run: python3 -m unittest discover -s tests -p 'firmware_compatibility_test.py' -v
+      - name: Run HAIDER Engine tests
+        run: python3 -m unittest discover -s tests -p 'haider_engine_test.py' -v
 
   bridge-tests:
     runs-on: ubuntu-latest
