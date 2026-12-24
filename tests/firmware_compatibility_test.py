@@ -189,7 +189,7 @@ class FirmwareCompatibilityTests(unittest.TestCase):
             "result_summary": "Observed result", "reviewer": "Independent reviewer",
         }
         self.cat.write_text(json.dumps({"schema_version": 1, "records": [record]}))
-        result = assess_compatibility("PS4 Fat", "13.52", self.cat, self.ev)
+        result = assess_compatibility("PS4 Fat", "13.52", self.cat, self.ev, "CUH-1216A")
         self.assertEqual(result["status"], "independently-tested")
         self.assertEqual(result["test_id"], "test-001")
 
