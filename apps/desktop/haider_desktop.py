@@ -51,6 +51,8 @@ class HaiderDesktop(tk.Tk):
         self.sources.pack(anchor="w", pady=(8, 0))
         self.model = self.value_row(panel, "CONSOLE MODEL")
         self.firmware = self.value_row(panel, "FIRMWARE")
+        self.model_code = self.value_row(panel, "MODEL CODE")
+        self.firmware_source = self.value_row(panel, "FIRMWARE SOURCE")
         self.latest_assessment = None
         self.export_button = tk.Button(panel, text="EXPORT ASSESSMENT JSON", command=self.export_assessment, state="disabled", bg="#26364d", fg=self.FG, relief="flat", padx=14, pady=8, font=("Segoe UI", 9, "bold"))
         self.export_button.pack(anchor="w", pady=(12, 0))
@@ -89,6 +91,8 @@ class HaiderDesktop(tk.Tk):
             return
         self.model.configure(text=data.get("model", "NOT PROVIDED"))
         self.firmware.configure(text=data.get("firmware", "NOT PROVIDED"))
+        self.model_code.configure(text=data.get("model_code", "NOT PROVIDED"))
+        self.firmware_source.configure(text=data.get("firmware_source", "NOT PROVIDED"))
         self.status.configure(text=f"Loaded: {Path(selected).name}", fg="#64d99b")
         if data.get("model") and data.get("firmware"):
             try:
