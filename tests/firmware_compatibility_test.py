@@ -164,12 +164,28 @@ class FirmwareCompatibilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assess_compatibility("PS4 Fat", "13.52", self.cat, self.ev)
 
+    def test_independent_evidence_requires_exact_model_code(self):
+        record = {
+            "model": "PS4 Fat", "firmware": "13.52",
+            "evidence": "independently-tested", "source_url": "https://example.org/test",
+            "verified_on": "2026-12-23", "test_id": "exact-001",
+            "console_model_code": "CUH-1216A", "test_method": "documented observation",
+            "result_summary": "Observed result", "reviewer": "Independent reviewer",
+        }
+        self.cat.write_text(json.dumps({"schema_version": 1, "records": [record]}))
+        missing = assess_compatibility("PS4 Fat", "13.52", self.cat, self.ev)
+        mismatch = assess_compatibility("PS4 Fat", "13.52", self.cat, self.ev, "CUH-1116A")
+        exact = assess_compatibility("PS4 Fat", "13.52", self.cat, self.ev, "CUH-1216A")
+        self.assertEqual(missing["status"], "model-code-required")
+        self.assertEqual(mismatch["status"], "model-code-mismatch")
+        self.assertEqual(exact["status"], "independently-tested")
+
     def test_independently_tested_requires_complete_record(self):
         record = {
             "model": "PS4 Fat", "firmware": "13.52",
             "evidence": "independently-tested", "source_url": "https://example.org/test",
             "verified_on": "2026-12-23", "test_id": "test-001",
-            "console_model_code": "CUH-example", "test_method": "documented observation",
+            "console_model_code": "CUH-1216A", "test_method": "documented observation",
             "result_summary": "Observed result", "reviewer": "Independent reviewer",
         }
         self.cat.write_text(json.dumps({"schema_version": 1, "records": [record]}))
