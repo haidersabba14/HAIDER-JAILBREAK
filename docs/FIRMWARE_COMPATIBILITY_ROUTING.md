@@ -5,6 +5,10 @@
 The resolver accepts user-provided values only:
 - Model: PS4 Fat, PS4 Slim, or PS4 Pro.
 - Firmware: dotted numeric notation such as 13.52.
+- Optional CUH model code, validated against the selected family (10xx–12xx Fat, 20xx–22xx Slim, 70xx–72xx Pro).
+- Optional firmware source label: `system-settings` or `user-entered`.
+
+The parser does not inspect the console. The firmware-source label is an assertion supplied by the user, not an independently authenticated reading.
 
 It does not probe the console, read serial numbers, inspect memory, access the kernel, or infer the firmware from network traffic.
 
@@ -34,6 +38,7 @@ The resolver fails closed:
 - only `community-documented` and `community-reported` research claims can appear as community-only evidence;
 - rejected, unknown-status, malformed, or non-HTTPS claims are ignored;
 - exact catalogue records must use a known evidence state and valid source metadata;
+- independent/reproduced records require a valid CUH model code matching the recorded family, and the user's supplied code must match that exact code before the record is applied;
 - `independently-tested` and `reproduced` records are rejected unless all required test identifiers, reviewer details, model code, method, result, date, and HTTPS evidence are present.
 
 These runtime checks complement the standalone catalogue and research-register validators; they do not replace human review.
