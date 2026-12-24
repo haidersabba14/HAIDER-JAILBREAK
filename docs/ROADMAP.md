@@ -43,7 +43,10 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 
 ## Phase 4 — Diagnostics and device validation
 - [x] Build the local diagnostic viewer and strict report parser.
-- [x] Add HAIDER Engine v0.4.0 offline evidence-assessment CLI.
+- [x] Validate optional CUH model codes against PS4 Fat/Slim/Pro families and reject mismatches.
+- [x] Add explicit firmware-source metadata (system-settings or user-entered) to diagnostic reports.
+- [x] Include model code and firmware-source metadata in structured Engine v0.5.0 assessment exports.
+- [x] Add HAIDER Engine v0.5.0 offline evidence-assessment CLI.
 - [x] Integrate the shared engine into Desktop Edition and add JSON assessment export.
 - [x] Build the read-only localhost Bridge scaffold.
 - [x] Add validated stability-record format and host-side completeness checks.
@@ -66,4 +69,4 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [ ] Complete independent security review before release.
 
 ## Current status
-Research and diagnostics prototype only; HAIDER Engine v0.4.0 provides offline evidence assessment and the desktop app can export JSON reports. The physical-console evidence protocol and kernel/activation evidence gates are documented, but there are still no attributable physical-console test records, no original exploit chain, no verified jailbreak implementation, no payload execution component, no real-console Bridge connection, and no successful physical-device test.
+Research and diagnostics prototype only; HAIDER Engine v0.5.0 provides offline evidence assessment and the desktop app can export JSON reports. The physical-console evidence protocol and kernel/activation evidence gates are documented, but there are still no attributable physical-console test records, no original exploit chain, no verified jailbreak implementation, no payload execution component, no real-console Bridge connection, and no successful physical-device test.
