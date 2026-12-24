@@ -12,8 +12,8 @@ HAIDER JAILBREAK is an independent PS4 research and diagnostics project. GoldHEN
 | Firmware catalogue | Implemented as an empty, validated schema | Exact model/firmware records and strict metadata requirements | Populate only from reviewed, reproducible evidence |
 | Python compatibility resolver | Implemented | Exact lookup, version-range parsing for community research, fail-closed status/source checks | Cross-check all result classes against the canonical evidence policy |
 | C++ compatibility core | Implemented | Exact model/firmware lookup; distinct community, independently-tested, and reproduced states | Add schema parity tests and fuzz malformed input |
-| Diagnostic parser | Implemented | User-supplied plain-text report parser with strict fields and unknown-state behavior | Additional fuzz and encoding tests |
-| Desktop Edition | Integrated prototype | Read-only viewer using HAIDER Engine v0.4.0; exports structured JSON assessment reports | Complete current Windows/macOS/Linux package verification |
+| Diagnostic parser | Implemented | User-supplied plain-text report parser with strict fields, CUH model-code family validation, and firmware-source metadata | Additional fuzz and encoding tests; physical model discovery remains manual |
+| Desktop Edition | Integrated prototype | Read-only viewer using HAIDER Engine v0.5.0; exports structured JSON assessment reports | Complete current Windows/macOS/Linux package verification |
 | iPhone Edition | Prototype | SwiftUI dashboard UI and documented Bridge limitation | Signed build and secure LAN pairing only after independent review |
 | PS4 Web Edition | Research dashboard | Static status and documentation page | Keep all displayed capability states synchronized with repository facts |
 | Device Bridge | Localhost-only scaffold | Read-only health/status endpoints, loopback-only bind, restrictive response headers | Authenticated pairing, threat model, and authorized read-only PS4 integration |
@@ -31,7 +31,7 @@ HAIDER JAILBREAK is an independent PS4 research and diagnostics project. GoldHEN
 - The iPhone app is a prototype; an unsigned archive is not an installable IPA.
 - CI success verifies host-side builds and tests only. It does not verify jailbreak functionality or physical-device stability.
 - No original HAIDER exploit chain, payload loader, activation sequence, or successful physical-console test is present.
-- The physical-console evidence protocol and kernel/activation evidence gates are documented in `docs/PHYSICAL_CONSOLE_EVIDENCE_PROTOCOL.md` and `docs/KERNEL_AND_ACTIVATION_EVIDENCE_GATES.md`.
+- The physical-console evidence protocol and kernel/activation evidence gates are documented in `docs/PHYSICAL_CONSOLE_EVIDENCE_PROTOCOL.md` and `docs/KERNEL_AND_ACTIVATION_EVIDENCE_GATES.md`. Desktop diagnostics now accept optional CUH model codes and firmware-source labels, and reject family mismatches.
 
 ## Release gates
 
