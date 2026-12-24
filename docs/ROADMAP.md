@@ -49,6 +49,8 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [x] Add validated stability-record format and host-side completeness checks.
 - [x] Harden stability evidence validation against malformed fields, non-HTTPS links, duplicate IDs, and unsupported active-test labels.
 - [x] Require exact console model code, test method, observation, reviewer, and HTTPS evidence for every executed stability record.
+- [x] Document a physical-console evidence protocol for passive observations and redaction of sensitive data.
+- [x] Document explicit evidence gates for public exploit research, independent compatibility, kernel-privilege claims, and activation/stability claims.
 - [ ] Design and independently review authenticated LAN pairing before enabling Wi-Fi connectivity.
 - [ ] Implement an authorized, read-only PS4-side status integration.
 - [ ] Perform physical-device validation and independent review before any jailbreak release claim.
@@ -64,4 +66,4 @@ HAIDER JAILBREAK is an independent PS4 project built from zero. It is not a Gold
 - [ ] Complete independent security review before release.
 
 ## Current status
-Research and diagnostics prototype only; HAIDER Engine v0.4.0 provides offline evidence assessment and the desktop app can export JSON reports. No original exploit chain, verified jailbreak implementation, payload execution component, real-console Bridge connection, or successful physical-device test is currently present.
+Research and diagnostics prototype only; HAIDER Engine v0.4.0 provides offline evidence assessment and the desktop app can export JSON reports. The physical-console evidence protocol and kernel/activation evidence gates are documented, but there are still no attributable physical-console test records, no original exploit chain, no verified jailbreak implementation, no payload execution component, no real-console Bridge connection, and no successful physical-device test.
