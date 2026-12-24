@@ -27,10 +27,19 @@ class HaiderEngineTests(unittest.TestCase):
             "model=PS4 Fat\nfirmware=13.52",
             self.catalogue, self.evidence
         )
-        self.assertEqual(result["engine_version"], "0.4.0")
+        self.assertEqual(result["engine_version"], "0.5.0")
         self.assertEqual(result["mode"], "offline-evidence-assessment")
         self.assertEqual(result["console_connection"], "not-connected")
         self.assertEqual(result["assessment"]["status"], "community-research-only")
+        self.assertFalse(result["jailbreak_confirmed"])
+
+    def test_engine_preserves_model_code_metadata(self):
+        result = evaluate_report(
+            "model=PS4 Pro\\nmodel_code=CUH-7216B\\nfirmware=13.52\\nfirmware_source=system-settings",
+            self.catalogue, self.evidence
+        )
+        self.assertEqual(result["input"]["model_code"], "CUH-7216B")
+        self.assertEqual(result["input"]["firmware_source"], "system-settings")
         self.assertFalse(result["jailbreak_confirmed"])
 
     def test_unknown_firmware_is_not_confirmed(self):
