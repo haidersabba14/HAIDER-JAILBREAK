@@ -35,7 +35,7 @@ class HaiderEngineTests(unittest.TestCase):
 
     def test_engine_preserves_model_code_metadata(self):
         result = evaluate_report(
-            "model=PS4 Pro\\nmodel_code=CUH-7216B\\nfirmware=13.52\\nfirmware_source=system-settings",
+            "model=PS4 Pro\nmodel_code=CUH-7216B\nfirmware=13.52\nfirmware_source=system-settings",
             self.catalogue, self.evidence
         )
         self.assertEqual(result["input"]["model_code"], "CUH-7216B")
